@@ -10,6 +10,7 @@
 - [Sheet 4 of 4 — Cutting Layout Part 2: Sheet 2 (15 Parts) & `4 mm` HDF Half-Sheet (3 Parts)](drawings/04_sheet2_cut_layout.svg)
 - [3D Perspective Render — Clean Studio Product View (Sonoma Oak)](drawings/05_3d_perspective_studio.jpg)
 - [3D Perspective Render — Staged Dual `27"` Monitor Setup & Open Metal-Slide Drawer](drawings/06_3d_perspective_dual_27_setup.jpg)
+- [3D Dimensioned CAD Line Diagram (cm & in — Rev 4.1)](drawings/07_3d_dimensioned_diagram.png) · [Vector SVG](drawings/07_3d_dimensioned_diagram.svg)
 - [Printable All-in-One Shop Blueprint (6 Print-Ready Landscape Pages)](PC_Desk_Shop_Blueprint.html)
 
 ---
