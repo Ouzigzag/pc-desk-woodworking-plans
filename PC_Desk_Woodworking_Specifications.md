@@ -1,23 +1,23 @@
 # Wide PC Desk with 3-Cubby Hutch, CPU Bay & Twin Side-by-Side Drawers — Full Woodworking Specifications
 
-**Document Version:** 3.0 *(Overall Width `1500 mm`, 3 Top Hutch Cubbies, Twin Side-by-Side Full-Span Drawers on Metal Ball-Bearing Slides)*  
+**Document Version:** 4.0 *(Overall `1500 × 450 × 1500 mm`, **`500 mm` Monitor Bay for Dual `27"` Monitors**, 3 Top Hutch Cubbies, Twin Side-by-Side Drawers on Metal Ball-Bearing Slides)*  
 **Primary Panel Specification:** `15 mm` Sonoma Oak Melamine-Faced Chipboard (MFC) / Engineered Wood  
 **Recommended Heavy-Duty Alternative:** `18 mm` (`3/4"`) MFC, Oak-Veneered MDF, or Baltic Birch Plywood *(Appendix A — `+73%` stiffness across `1230 mm` span)*  
 **Technical Shop Drawings:**
-- [Sheet 1 — Orthographic Elevations & Plan View (1500 mm · Twin Drawers)](drawings/01_orthographic_elevations.svg)
+- [Sheet 1 — Orthographic Elevations & Plan View (1500×1500 mm · 500 mm Bay · Twin Drawers)](drawings/01_orthographic_elevations.svg)
 - [Sheet 2 — Part ID Callouts (32 Panels), Joinery & Laminated 30 mm Center Divider Details](drawings/02_part_callout_and_joinery.svg)
 - [Sheet 3 — Optimized 2-Sheet Cutting Layout (2440 × 1220 mm)](drawings/03_sheet_cut_layout.svg)
 - [Printable All-in-One Shop Blueprint](PC_Desk_Shop_Blueprint.html)
 
 ---
 
-## 1. Project Overview & Key Dimensions (Rev 3.0)
+## 1. Project Overview & Key Dimensions (Rev 4.0)
 
-This specification provides complete, zero-collision shop engineering for a **`1500 mm` wide** PC workstation desk featuring:
-- A **`1260 × 450 mm`** dual-monitor-ready desktop work surface (`1230 × 400 mm` clear monitor bay)
+This specification provides complete, zero-collision shop engineering for a **`1500 × 450 × 1500 mm`** PC workstation desk sized specifically for **dual `27"` monitors (`450 mm` tall)** and featuring:
+- A **`1260 × 450 mm`** dual-monitor desktop work surface with a **`1230 W × 500 H mm`** clear monitor bay (`+50 mm` clearance above `450 mm` tall `27"` displays; `1221 × 494 mm` in `18 mm` stock — `+44 mm` clearance)
 - **Three equal enclosed upper hutch cubbies** (`480 × 220 mm` each at `15 mm` stock; `476 × 220 mm` at `18 mm` stock)
 - **Two full-span side-by-side under-desk drawers** (`D1L` & `D1R` — `610 × 102 mm` inset fronts each) spanning the entire `1230 mm` kneehole, riding on **2 pairs of `350 mm` (`14"`) full-extension ball-bearing metal slides**, separated by a **laminated `30 mm` center divider cheek (`D6Ca + D6Cb`)** that eliminates slide-screw clashes AND splits the desktop span cleanly in half (`600 mm` + `600 mm`)!
-- The full right-hand **ventilated CPU tower cubby (`225 × 415 mm`)**, middle open bay (`225 × 295 mm`), and two upper accessory shelves (`225 × 185 mm` each)
+- The full right-hand **ventilated CPU tower cubby (`225 × 415 mm`)**, middle open bay (`225 × 295 mm`), and two enlarged upper accessory shelves (**`225 × 235 mm`** each)
 
 ### 1.1 Finished Envelope & Interior Clearances (`15 mm` Primary Spec)
 
@@ -25,7 +25,7 @@ This specification provides complete, zero-collision shop engineering for a **`1
 |---|---:|---:|---|
 | **Overall Width (W)** | `1500 mm` | `59.06"` | Flush vertical perimeter (`X = 0..1500`) |
 | **Overall Depth (D)** | `450 mm` | `17.72"` | Full lower carcass & desktop depth (`D = 0..450`) |
-| **Overall Height (H)** | `1400 mm` | `55.12"` | Floor to top of hutch cap `B1` (`Z = 0..1400`) |
+| **Overall Height (H)** | **`1500 mm`** | **`59.06"`** | Floor to top of hutch cap `B1` (`Z = 0..1500`) |
 | **Desktop Work Height** | `750 mm` | `29.53"` | Standard ergonomic desk height (top of `A1`) |
 | **Desktop Work Surface (`A1`)** | `1260 × 450 mm` | `49.61" × 17.72"` | `1260 × 300 mm` unobstructed clear work zone in front of hutch |
 | **Kneehole Width & Knee Height** | `1230 W × 630 H mm` | `48.43" × 24.80"` | Uniform `630 mm` clear knee height across full `1230 mm` width |
@@ -33,10 +33,10 @@ This specification provides complete, zero-collision shop engineering for a **`1
 | **Twin Drawer Fronts (`D1L`, `D1R`)** | `610 W × 102 H mm` each | `24.02" × 4.02"` | Flush with `A1/A2/A3`; reveals: `3 mm` L, `4 mm` center, `3 mm` R, `3 mm` top |
 | **Usable Storage per Drawer (×2)** | `544 W × 320 D × 68 H mm` | `21.42" × 12.60" × 2.68"` | `1088 mm` total linear storage across 2 drawers; 2 pairs `350 mm` metal slides |
 | **Top Hutch Cubbies (×3 Equal)** | `480.0 W × 220 H × 146 D mm` | `18.90" × 8.66" × 5.75"` | Enclosed rear via single `4 mm` rabbeted back `B9` (`476 mm` W in `18 mm` stock) |
-| **Monitor Bay Opening** | `1230 W × 400 H mm` | `48.43" × 15.75"` | Fits dual `24"` monitors or ultrawide on low stand |
+| **Monitor Bay Opening** | **`1230 W × 500 H mm`** | **`48.43" × 19.69"`** | Fits **dual `27"` monitors (`450 mm` H)** with **`+50 mm` headroom** *(slightly angled or forward of `150 mm` hutch sides)* |
 | **Lower CPU Tower Cubby** | `225 W × 415 H × 450 D mm` | `8.86" × 16.34" × 17.72"` | Open front & rear; bottom raised `10 mm` off floor |
 | **Middle-Right Open Cubby** | `225 W × 295 H × 450 D mm` | `8.86" × 11.61" × 17.72"` | Above CPU top `A7`, below shelf `B8` |
-| **Right Small Hutch Shelves (×2)** | `225 W × 185 H × 150 D mm` | `8.86" × 7.28" × 5.91"` | Identical upper & lower cubbies |
+| **Right Small Hutch Shelves (×2)** | **`225 W × 235 H × 150 D mm`** | **`8.86" × 9.25" × 5.91"`** | Identical upper & lower cubbies (`229 mm` H each in `18 mm` stock) |
 
 ### 1.2 Exact Dimensional Math & Structural Highlights
 
@@ -50,20 +50,20 @@ This specification provides complete, zero-collision shop engineering for a **`1
 
 ## 2. Materials & Sheet Goods Summary
 
-Adding the second drawer adds only `0.19 m²` net—the entire **32-panel** project **STILL fits on the exact same 1.5 sheets (`1 full + 1 half-sheet`)**!
+Raising the monitor bay by `+100 mm` to `500 mm` adds only `0.045 m²` (`3×` taller hutch uprights `B2, B3, B4`)—the entire **32-panel** project **STILL fits on the exact same 1.5 sheets (`1 full + 1 half-sheet`)**!
 
 | Material Option | Sheet Size | Qty Needed | Net Area / Yield | Est. Finished Weight |
 |---|---|---:|---:|---:|
-| **Primary (`15 mm` Sonoma Oak MFC)** *(Egger H1399 ST10 / Kronospan 3025 SN)* | `2440 × 1220 mm` (`4' × 8'`) | **2 sheets** *(or 1 full + 1 half-sheet `2440×610`)* | `3.368 m²` *(S1: 84.2%, S2: 28.9%)* | `~36.3 kg` (`80.0 lb`) |
-| **EU Commercial Jumbo Sheet (`15 mm` or `18 mm` MFC)** | `2800 × 2070 mm` | **1 single sheet!** | `3.368 m²` (`58.1%`) | `36.3–43.0 kg` |
-| **Recommended Upgrade (`18 mm` / `3/4"` Oak-Veneered MDF or Birch Ply)** *(Appendix A)* | `2440 × 1220 mm` (`4' × 8'`) | **2 sheets** *(or 1.5 sheets)* | `3.354 m²` *(S1: 84.1%, S2: 28.6%)* | `43.0–47.4 kg` (`95–105 lb`) |
+| **Primary (`15 mm` Sonoma Oak MFC)** *(Egger H1399 ST10 / Kronospan 3025 SN)* | `2440 × 1220 mm` (`4' × 8'`) | **2 sheets** *(or 1 full + 1 half-sheet `2440×610`)* | `3.413 m²` *(S1: 80.6%, S2: 34.1%)* | `~37.5 kg` (`82.7 lb`) |
+| **EU Commercial Jumbo Sheet (`15 mm` or `18 mm` MFC)** | `2800 × 2070 mm` | **1 single sheet!** | `3.413 m²` (`58.9%`) | `37.5–44.0 kg` |
+| **Recommended Upgrade (`18 mm` / `3/4"` Oak-Veneered MDF or Birch Ply)** *(Appendix A)* | `2440 × 1220 mm` (`4' × 8'`) | **2 sheets** *(or 1.5 sheets)* | `3.399 m²` *(S1: 80.4%, S2: 33.7%)* | `44.0–48.0 kg` (`97–106 lb`) |
 | **Thin `4 mm` Panel (`B9` Back + `D5L` & `D5R` Drawer Bottoms):** Laminated HDF or birch ply | `2440 × 610 mm` (`1/2` sheet) | **1 half-sheet** *(used: `1485×572 mm`)* | `0.722 m²` | Included above |
 
 ---
 
 ## 3. Master Cut List — Primary `15 mm` Specification (All 32 Panels)
 
-All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-verified for **zero collisions and `0.0 mm` closure** across `1500 × 450 × 1400 mm`.
+All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-verified for **zero collisions and `0.0 mm` closure** across `1500 × 450 × 1500 mm`.
 
 > **Convention:** **Length (`L`)** always follows the **woodgrain direction** (`2440 mm` sheet axis). **Bold** edge banding = mandatory visible edges; *(italic)* = recommended moisture/rear seal edges.
 
@@ -84,15 +84,15 @@ All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-veri
 
 | Part ID | Part Name | Qty | Length `L` (Grain) | Width `W` | Thick `T` | Edge Banding | Machining / Placement Notes |
 |:---:|---|:---:|---:|---:|---:|---|---|
-| **`B1`** | Hutch Top Cap Panel | 1 | `1500 mm` | `150 mm` | `15 mm` | **Front, Left, Right**; *(Rear)* | `Z = 1385..1400`; `4 × 8 mm` rear rabbet (stop `7 mm` from ends); 3× L-brackets |
-| **`B2`** | Left Hutch Upright | 1 | `635 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 0..15`; **STOPPED** `4 × 8 mm` rear rabbet (`Z = 1157..1385` ONLY) |
-| **`B3`** | Far-Right Hutch Upright | 1 | `930 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 1485..1500`; **STOPPED** `4 × 8 mm` rear rabbet (`Z = 1157..1385` ONLY) |
-| **`B4`** | Inner Hutch Upright | 1 | `400 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 1245..1260`; staggered `J14/J22` holes (Detail B) |
-| **`B5`** | Main Upper Hutch Shelf | 1 | `1470 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `Z = 1150..1165`; `4 × 8 mm` through rabbet on top-rear edge |
-| **`B6a, B6b`** | Top Cubby Dividers (L & R) | 2 | `220 mm` | `146 mm` | `15 mm` | **Front** | `X = 495..510` & `990..1005`; **trimmed `4 mm` narrower (`146 mm`)** to clear `B9` |
-| **`B7`** | Middle Small Right Shelf | 1 | `225 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `Z = 950..965`; `185 mm` clear above & below |
+| **`B1`** | Hutch Top Cap Panel | 1 | `1500 mm` | `150 mm` | `15 mm` | **Front, Left, Right**; *(Rear)* | `Z = 1485..1500`; `4 × 8 mm` rear rabbet (stop `7 mm` from ends); 3× L-brackets |
+| **`B2`** | Left Hutch Upright | 1 | **`735 mm`** | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 0..15`; **STOPPED** `4 × 8 mm` rear rabbet (**`Z = 1257..1485`** ONLY) |
+| **`B3`** | Far-Right Hutch Upright | 1 | **`1030 mm`** | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 1485..1500`; **STOPPED** `4 × 8 mm` rear rabbet (**`Z = 1257..1485`** ONLY) |
+| **`B4`** | Inner Hutch Upright | 1 | **`500 mm`** | `150 mm` | `15 mm` | **Front**; *(Rear)* | `X = 1245..1260`; `500 mm` monitor bay; staggered `J14/J22` holes (Detail B) |
+| **`B5`** | Main Upper Hutch Shelf | 1 | `1470 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | **`Z = 1250..1265`**; `4 × 8 mm` through rabbet on top-rear edge |
+| **`B6a, B6b`** | Top Cubby Dividers (L & R) | 2 | `220 mm` | `146 mm` | `15 mm` | **Front** | `X = 495..510` & `990..1005` (`Z = 1265..1485`); **trimmed to `146 mm`** for `B9` |
+| **`B7`** | Middle Small Right Shelf | 1 | `225 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | **`Z = 1000..1015`**; **`235 mm` clear** above & below |
 | **`B8`** | Lower Small Right Shelf | 1 | `225 mm` | `150 mm` | `15 mm` | **Front**; *(Rear)* | `Z = 750..765`; underside flush with `A1` top; staggered `J22` at `D = 55, 95` |
-| **`B9`** | Top Cubbies Back Panel | 1 | `1485 mm` | `235 mm` | `4 mm` | None (rabbeted) | `4 mm` laminated HDF/ply; grain horizontal; glued & bradded to `B1, B2, B3, B5, B6a, B6b` |
+| **`B9`** | Top Cubbies Back Panel | 1 | `1485 mm` | `235 mm` | `4 mm` | None (rabbeted) | `4 mm` laminated HDF/ply (`Z = 1257.5..1492.5`); glued & bradded to `B1,B2,B3,B5,B6a,B6b` |
 
 ### Sub-Assembly D: Twin Side-by-Side Metal-Slide Drawers (14 Panels)
 
@@ -109,18 +109,18 @@ All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-veri
 
 ## 4. Edge Banding & Optimized 2-Sheet Cutting Plan
 
-- **Mandatory Visible Edges (Blue on Sheet 3):** **`21.99 m`** net → **Order `30 m` roll** (includes ~25% trim margin).
-- **Full Moisture-Sealed Build (All exposed + rear + floor + drawer bottom edges):** **`37.38 m`** net → **Order `50 m` roll**.
+- **Mandatory Visible Edges (Blue on Sheet 3):** **`22.29 m`** net → **Order `30 m` roll** (includes ~25% trim margin).
+- **Full Moisture-Sealed Build (All exposed + rear + floor + drawer bottom edges):** **`37.98 m`** net → **Order `50 m` roll**.
 - **Pre-Milling Rule:** Cut to exact table sizes for `0.4–0.5 mm` thin tape; pre-mill `2.0 mm` off banded edges if using `2.0 mm` thick ABS tape (critical on `D1L`/`D1R` so the `3 / 4 / 3 mm` horizontal reveals stay exact!).
 
 ### Cutting Breakdown (`2440 × 1220 mm` Sheets, `3.2 mm` Kerf — See [Sheet 3](drawings/03_sheet_cut_layout.svg))
-- **Sheet 1 (`2440 × 1220 mm` — 15 Parts, `84.2%` Yield):**
+- **Sheet 1 (`2440 × 1220 mm` — 14 Parts, `80.6%` Yield):**
   - **Strip 1 (`450 mm`):** `A1 (1260)`, `A2 (735)`, `A7 (240)`.
-  - **Strip 2 (`450 mm`):** Left: `A3 (735)`, `A6 (440)`, `A8 (225)`. Right block split into two `150 mm` strips: `B3 (930)` and `B4 (400) + B7 (225) + B8 (225)`.
-  - **Strip 3 (`150 mm`):** `B1 (1500)`, `B2 (635)`, `B6a (220 → rip to 146)`.
-  - **Strip 4 (`150 mm`):** `B5 (1470)`, `B6b (220 → rip to 146)`.
-- **Sheet 2 (`2440 × 1220 mm` or `2440 × 610 mm` Half-Sheet — 14 Parts, Uses `577.8 mm` Width!):**
-  - **Strip 5 (`150 mm`):** `A4 (1230)`.
+  - **Strip 2 (`450 mm`):** Left: `A3 (735)`, `A6 (440)`, `A8 (225)`. Right block (`150 mm` sub-strip): **`B4 (500) + B7 (225) + B8 (225)`** *(leaves `~1030 × 297 mm` spare!)*.
+  - **Strip 3 (`150 mm`):** `B1 (1500)`, **`B2 (735)`**.
+  - **Strip 4 (`150 mm`):** `B5 (1470)`, `B6a (220 → rip to 146)`, `B6b (220 → rip to 146)`.
+- **Sheet 2 (`2440 × 1220 mm` or `2440 × 610 mm` Half-Sheet — 15 Parts, Uses `577.8 mm` Width!):**
+  - **Strip 5 (`150 mm`):** `A4 (1230)`, **`B3 (1030)`**.
   - **Strip 6 (`150 mm`):** `A5 (1230)`.
   - **Strip 7 (`105 mm`):** `D1L (610)`, `D1R (610)`, `D6Ca (385)`, `D6Cb (385)` → trim `D1L` & `D1R` width down to **`102 mm`**.
   - **Strip 8 (`80 mm`):** `D2L (544)`, `D4L (544)`, `D2R (544)`, `D4R (544)`. *(Used length: `2185.6 mm`)*
@@ -150,9 +150,9 @@ All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-veri
 | **Wood Glue (Method A)** | PVA D3 *(or Melamine PVA)* | ~`350 ml` | **500 ml bottle** | Includes face-to-face lamination of `D6Ca + D6Cb` |
 | *Alt. Knock-Down Cams (Method B)* | *`Ø15 × 12 mm` Minifix + M6 bolts + 60 dowels + Ø20 caps* | *`44 sets`* | ***48 sets*** | *Glue `D6Ca+D6Cb` and both drawer boxes permanently* |
 | **Back Panel Fasteners (`B9`)** | `Ø1.2 × 16 mm` brad nails *(or `Ø3 × 16 mm` pan-head screws)* | `~36` | **50 pcs** | Perimeter every `~100 mm` + 3 each into `B6a` & `B6b` |
-| **Anti-Tip Wall Brackets (MANDATORY)** | `40 × 40 × 20 mm` steel L-brackets (`2 mm` thick) + wall anchors | **3 pcs** | **3 sets** | Top of `B1` (`Z = 1400 mm`) at `X = 180, 750, 1320 mm` |
+| **Anti-Tip Wall Brackets (MANDATORY)** | `40 × 40 × 20 mm` steel L-brackets (`2 mm` thick) + wall anchors | **3 pcs** | **3 sets** | Top of `B1` (**`Z = 1500 mm`**) at `X = 180, 750, 1320 mm` |
 | **Floor Glides** | Low-profile `Ø18–20 mm` felt/PTFE glides (`3–5 mm`) | **6 pcs** | **6 pcs** | 2 each under `A2, A3, A6` at `D = 50` & `400 mm` |
-| **Edge Banding** | `19 mm` or `22 mm` Sonoma Oak PVC/melamine | `21.99 m` vis. | **30 m** *(or **50 m** full)* | See Section 4 |
+| **Edge Banding** | `19 mm` or `22 mm` Sonoma Oak PVC/melamine | `22.29 m` vis. | **30 m** *(or **50 m** full)* | See Section 4 |
 
 ---
 
@@ -172,8 +172,8 @@ Use a positive **depth stop collar** (`10.0 mm` face / `20.5 mm` edge in `15 mm`
 | **`J15–J19`** | Hutch Top & Main Shelf | 2 dowels ea | `D = 35, 115` | Clears `4 × 8 mm` rear rabbet |
 | **`J20–J21`** | `B6a/B6b` → `B5` & `B1` | 2 dowels ea | `X = 502.5` & `997.5`; `D = 35, 115` | Glue & clamp firmly (tension hangers!) |
 | **`J22`** | `B8` left → `B4` right | 2 dowels | `Z = 757.5`; **`D = 55, 95`** | **Staggered `25 mm` from `J14` (`D = 30, 120`)!** |
-| **`J23–J25`** | `B8→B3`, `B7→B4/B3` | 2 dowels ea | `Z = 757.5 / 957.5`; `D = 35, 115` | Small right shelves (`185 mm` clear) |
-| **`J26`** | `B9` back → `B1,B2,B3,B5,B6a/b` | Rabbet + Glue + Brads | `4 mm` deep × `8 mm` wide rear rabbet | **STOPPED** on `B2/B3` (`Z = 1157..1385`) |
+| **`J23–J25`** | `B8→B3`, `B7→B4/B3` | 2 dowels ea | **`Z = 757.5 / 1007.5`**; `D = 35, 115` | Small right shelves (**`235 mm` clear**) |
+| **`J26`** | `B9` back → `B1,B2,B3,B5,B6a/b` | Rabbet + Glue + Brads | `4 mm` deep × `8 mm` wide rear rabbet | **STOPPED** on `B2/B3` (**`Z = 1257..1485`**) |
 | **`J27C`** | Laminated `D6C` top → `A1` bot | **6 dowels** | **`X = 622.5` & `637.5`** (2 rows of 3); `D = 100, 240, 385` | Anchors `30 mm` center spine into Desktop `A1` |
 | **`J28C`** | Laminated `D6C` rear → `A4` | **4 screws** | `X = 622.5` & `637.5`; `Z = 655, 710` | `Ø4 × 40 mm` CSK driven from REAR of `A4` |
 | **`J29–J32`** | Both Drawer Boxes (8 corners) | **16 dowels** | `Z = 662, 702` | 2 identical boxes (`574 × 350 × 80 mm` outer) |
@@ -198,7 +198,7 @@ Use a positive **depth stop collar** (`10.0 mm` face / `20.5 mm` edge in `15 mm`
 4. **Assemble Both Identical Drawer Boxes (`574 × 350 × 80 mm`) & Align Inset Fronts (`D1L`, `D1R`):**
    - Assemble both boxes with `D5L`/`D5R` captured in their `4 × 8 mm` dadoes, mount drawer slide members `40 mm` up from the bottom of all four `D3` sides (flush with front edge of `D3`), and slide both boxes in to test effortless full-extension glide.
    - Use **`3.0 mm` shims** on the top, left (`A2`), and right (`A3`) edges and **`4.0 mm` shims** (`3.0 mm` in `18 mm` stock) between `D1L` and `D1R`, press onto double-sided tape on `D2L`/`D2R`, pull each drawer out, drive the 4× `Ø4 × 25 mm` adjustment screws from inside (`J35`), and install the 2× `128 mm` pulls.
-5. **Complete Upper 3-Cubby Hutch (`B1–B9`), Floor Glides (6×) & Anti-Tip Wall Brackets (3×)** per standard sequence (stopped rear rabbets on `B2`/`B3` at `Z = 1157 mm`, single-piece `B9` glued & bradded across perimeter + `B6a/B6b`).
+5. **Complete Upper 3-Cubby Hutch (`B1–B9`), Floor Glides (6×) & Anti-Tip Wall Brackets (3×)** per standard sequence (stopped rear rabbets on `B2`/`B3` at **`Z = 1257 mm`**, single-piece `B9` glued & bradded across perimeter + `B6a/B6b`, and mandatory wall brackets at `Z = 1500 mm`).
 
 ---
 
@@ -209,16 +209,16 @@ Use a positive **depth stop collar** (`10.0 mm` face / `20.5 mm` edge in `15 mm`
 - [ ] Both drawer openings parallel within `±0.5 mm` (`600.0 mm` in `15 mm` / `592.5 mm` in `18 mm`).
 - [ ] All 4 outer/inner cabinet slide front tips aligned at exact `D = 433 mm` (`17 mm` back on `A2`/`A3`; `2 mm` back on `D6C`); `Ø4 × 12 mm` max screws used (`Zero` poke-through on `A2`, `A3`, `D3`, `D6C`).
 - [ ] Both drawers glide smoothly to full `350 mm` extension; inset fronts sit dead flush with `A1/A2/A3` with uniform `3 mm` top/L/R and `4 mm` center (`3 mm` in `18 mm`) reveals.
-- [ ] Stopped rear rabbets on `B2`/`B3` terminate cleanly at `Z = 1157 mm`; `B9` glued & bradded along perimeter + `B6a/B6b`.
-- [ ] 6× floor glides installed; 3× anti-tip wall L-brackets + anchors included.
+- [ ] Stopped rear rabbets on `B2`/`B3` terminate cleanly at **`Z = 1257 mm`** (`1254 mm` in `18 mm`); monitor bay verifies **`500 mm`** clear height (`494 mm` in `18 mm`); `B9` glued & bradded along perimeter + `B6a/B6b`.
+- [ ] 6× floor glides installed; 3× anti-tip wall L-brackets + anchors included (top of `B1` at `Z = 1500 mm`).
 
 ---
 
 ## Appendix A: Companion Cut List — `18 mm` (`3/4"`) Shop-Standard Alternate
 
-Preserves the exact **`1500 × 450 × 1400 mm`** outer envelope, **`750 mm`** desktop height, **`225 × 415 mm`** CPU bay, and the exact same **1.5-sheet (or 1× EU jumbo sheet)** cutting layout while adding **`+73%` bending stiffness**!
+Preserves the exact **`1500 × 450 × 1500 mm`** outer envelope, **`750 mm`** desktop height, **`494 mm` clear monitor bay (`+44 mm` above `450 mm` dual `27"` displays)**, **`225 × 415 mm`** CPU bay, and the exact same **1.5-sheet (or 1× EU jumbo sheet)** cutting layout while adding **`+73%` bending stiffness**!
 
-- **Clearances (`18 mm`):** 3× Top Cubbies = `476 × 220 mm` | Monitor Bay = `1221 × 394 mm` | Knee Clear = `627 mm` | Laminated Center Cheek = `36 mm` (`X = 610.5..646.5`) | Each Drawer Opening = `592.5 mm` → Box Outer = `566 × 350 × 80 mm` (`13.25 mm` slide gap/side) | Front Reveals = **`3 mm` L / `3 mm` center / `3 mm` R / `3 mm` top**.
+- **Clearances (`18 mm`):** 3× Top Cubbies = `476 × 220 mm` | **Monitor Bay = `1221 × 494 mm`** (`+44 mm` headroom) | Right Small Shelves = **`225 × 229 mm`** | Knee Clear = `627 mm` | Laminated Center Cheek = `36 mm` (`X = 610.5..646.5`) | Each Drawer Opening = `592.5 mm` → Box Outer = `566 × 350 × 80 mm` (`13.25 mm` slide gap/side) | Front Reveals = **`3 mm` L / `3 mm` center / `3 mm` R / `3 mm` top**.
 
 | Part ID | Part Name | Qty | Length `L` (Grain) | Width `W` | Thick `T` | `18 mm` Adjustment Notes |
 |:---:|---|:---:|---:|---:|---:|---|
@@ -228,13 +228,13 @@ Preserves the exact **`1500 × 450 × 1400 mm`** outer envelope, **`750 mm`** de
 | `A6` | Far-Right Lower Side | 1 | **`443 mm`** | `450 mm` | `18 mm` | Preserves `415 mm` CPU height |
 | `A7` | CPU Cubby Top Panel | 1 | **`243 mm`** | `450 mm` | `18 mm` | Top elevation `Z = 461 mm` |
 | `A8` | CPU Cubby Bottom Shelf | 1 | `225 mm` | `450 mm` | `18 mm` | `Z = 10..28 mm` |
-| `B1` | Hutch Top Cap | 1 | `1500 mm` | `150 mm` | `18 mm` | `4 × 8 mm` rear rabbet |
-| `B2` | Left Hutch Upright | 1 | **`632 mm`** | `150 mm` | `18 mm` | Stopped rabbet `Z = 1153..1382` |
-| `B3` | Far-Right Hutch Upright | 1 | **`921 mm`** | `150 mm` | `18 mm` | Stopped rabbet `Z = 1153..1382` |
-| `B4` | Inner Hutch Upright | 1 | **`394 mm`** | `150 mm` | `18 mm` | Staggered `J14/J22` preserved |
-| `B5` | Main Upper Hutch Shelf | 1 | **`1464 mm`** | `150 mm` | `18 mm` | `Z = 1144..1162` |
+| `B1` | Hutch Top Cap | 1 | `1500 mm` | `150 mm` | `18 mm` | `Z = 1482..1500`; `4 × 8 mm` rear rabbet |
+| `B2` | Left Hutch Upright | 1 | **`732 mm`** | `150 mm` | `18 mm` | Stopped rabbet `Z = 1254..1482` |
+| `B3` | Far-Right Hutch Upright | 1 | **`1021 mm`** | `150 mm` | `18 mm` | Stopped rabbet `Z = 1254..1482` |
+| `B4` | Inner Hutch Upright | 1 | **`494 mm`** | `150 mm` | `18 mm` | `494 mm` monitor bay; staggered `J14/J22` preserved |
+| `B5` | Main Upper Hutch Shelf | 1 | **`1464 mm`** | `150 mm` | `18 mm` | `Z = 1244..1262` |
 | `B6a, B6b` | Top Cubby Dividers | 2 | `220 mm` | `146 mm` | `18 mm` | `X = 494..512` & `988..1006` |
-| `B7, B8` | Small Right Shelves | 2 | `225 mm` | `150 mm` | `18 mm` | `179 mm` clear height each |
+| `B7, B8` | Small Right Shelves | 2 | `225 mm` | `150 mm` | `18 mm` | **`229 mm` clear height each** (`B7` at `Z = 997..1015`) |
 | `B9` | Top Cubbies Back Panel | 1 | **`1479 mm`** | `235 mm` | `4 mm` | `4 mm` HDF/ply in rabbet |
 | `D1L, D1R` | Twin Drawer Inset Fronts | **2** | **`606 mm`** | `102 mm` | `18 mm` | Uniform `3 mm` L/center/R/top gaps; use `Ø4×30` adj. screws |
 | `D2L/R, D4L/R` | Sub-Fronts & Box Backs | **4** | **`530 mm`** | `80 mm` | `18 mm` | `4 × 8 mm` dado `8 mm` up |
