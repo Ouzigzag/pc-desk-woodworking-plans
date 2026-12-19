@@ -10,7 +10,8 @@
 - [Planche 4 / 4 — Plan de découpe (2 / 2) : Panneau 2 (15 pièces) & Panneau mince `4 mm` (3 pièces)](plans/04_plan_decoupe_panneau_2.svg)
 - [Rendu 3D en Perspective — Vue Studio Produit (Chêne Sonoma)](plans/05_rendu_3d_perspective_studio.jpg)
 - [Rendu 3D en Perspective — Mise en Situation Double Écran `27"` & Tiroir sur Coulisses](plans/06_rendu_3d_perspective_double_ecran_27.jpg)
-- [Schéma Technique 3D Coté (cm — Rév. 4.1)](plans/07_schema_3d_cote.png) · [Vectoriel SVG](plans/07_schema_3d_cote.svg)
+- [Schéma Technique 3D Coté — Panneau `15 mm` (cm)](plans/07_schema_3d_cote.png) · [Vectoriel SVG](plans/07_schema_3d_cote.svg)
+- [Schéma Technique 3D Coté — Panneau `18 mm` (cm)](plans/08_schema_3d_cote_18mm.png) · [Vectoriel SVG](plans/08_schema_3d_cote_18mm.svg)
 - [Dossier d'atelier imprimable tout-en-un (6 pages paysage HTML / PDF)](Bureau_PC_Plan_Atelier_Imprimable.html)
 
 ---

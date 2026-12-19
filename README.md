@@ -30,7 +30,7 @@ Complete, 3D-verified woodworking specifications, scaled SVG shop drawings, prin
 - **Sheet 3 of 4 — Cutting Layout Part 1 (Sheet 1 · 14 Parts):** [`drawings/03_sheet1_cut_layout.svg`](drawings/03_sheet1_cut_layout.svg)
 - **Sheet 4 of 4 — Cutting Layout Part 2 (Sheet 2 · 15 Parts + `4 mm` HDF):** [`drawings/04_sheet2_cut_layout.svg`](drawings/04_sheet2_cut_layout.svg)
 - **3D Perspective Renders:** [`drawings/05_3d_perspective_studio.jpg`](drawings/05_3d_perspective_studio.jpg) · [`drawings/06_3d_perspective_dual_27_setup.jpg`](drawings/06_3d_perspective_dual_27_setup.jpg)
-- **3D Dimensioned CAD Line Diagram (cm & in):** [`drawings/07_3d_dimensioned_diagram.png`](drawings/07_3d_dimensioned_diagram.png) · [`SVG`](drawings/07_3d_dimensioned_diagram.svg)
+- **3D Dimensioned CAD Line Diagrams (cm & in):** `15 mm` [`PNG`](drawings/07_3d_dimensioned_diagram.png) · [`SVG`](drawings/07_3d_dimensioned_diagram.svg) | `18 mm` [`PNG`](drawings/08_3d_dimensioned_diagram_18mm.png) · [`SVG`](drawings/08_3d_dimensioned_diagram_18mm.svg)
 
 ### Version Française (`FR/` & `FR/plans/`)
 - **Dossier Technique Complet de Menuiserie (`15 mm` + Annexe A `18 mm`) :** [`FR/Bureau_PC_Specifications_Menuiserie.md`](FR/Bureau_PC_Specifications_Menuiserie.md)
@@ -40,7 +40,7 @@ Complete, 3D-verified woodworking specifications, scaled SVG shop drawings, prin
 - **Planche 3 / 4 — Plan de Découpe 1 / 2 (Panneau 1 · 14 Pièces) :** [`FR/plans/03_plan_decoupe_panneau_1.svg`](FR/plans/03_plan_decoupe_panneau_1.svg)
 - **Planche 4 / 4 — Plan de Découpe 2 / 2 (Panneau 2 · 15 Pièces + `4 mm`) :** [`FR/plans/04_plan_decoupe_panneau_2.svg`](FR/plans/04_plan_decoupe_panneau_2.svg)
 - **Rendus 3D en Perspective :** [`FR/plans/05_rendu_3d_perspective_studio.jpg`](FR/plans/05_rendu_3d_perspective_studio.jpg) · [`FR/plans/06_rendu_3d_perspective_double_ecran_27.jpg`](FR/plans/06_rendu_3d_perspective_double_ecran_27.jpg)
-- **Schéma Technique 3D Coté (cm) :** [`FR/plans/07_schema_3d_cote.png`](FR/plans/07_schema_3d_cote.png) · [`SVG`](FR/plans/07_schema_3d_cote.svg)
+- **Schémas Techniques 3D Cotés (cm) :** `15 mm` [`PNG`](FR/plans/07_schema_3d_cote.png) · [`SVG`](FR/plans/07_schema_3d_cote.svg) | `18 mm` [`PNG`](FR/plans/08_schema_3d_cote_18mm.png) · [`SVG`](FR/plans/08_schema_3d_cote_18mm.svg)
 
 ---
 
