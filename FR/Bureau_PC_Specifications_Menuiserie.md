@@ -1,17 +1,20 @@
 # Bureau PC 1500 mm avec Surmeuble 3 Cases, Niche Tour PC & Double Tiroir Côte à Côte — Dossier Technique Complet de Menuiserie
 
-**Version du document :** 4.0 *(Encombrement `1500 × 450 × 1500 mm`, **Baie écrans `500 mm` pour 2 écrans `27"`**, 3 cases supérieures égales, double tiroir côte à côte pleine largeur sur coulisses métalliques à billes)*  
+**Version du document :** 4.1 *(Encombrement `1500 × 450 × 1500 mm`, **Baie écrans `500 mm` pour 2 écrans `27"`**, 3 cases supérieures, double tiroir côte à côte ; **Plan de découpe scindé sur 2 planches paysage imprimables**)*  
 **Spécification principale :** Panneau de particules mélaminé (PPM) `15 mm`, décor Chêne Sonoma  
 **Alternative robuste recommandée :** Panneau `18 mm` (PPM, MDF plaqué chêne ou CP bouleau — *Annexe A, `+73 %` de rigidité*)  
-**Plans techniques d'atelier (vectoriels à l'échelle) :**
-- [Planche 1 — Élévations orthogonales & vue de dessus (1500×1500 mm · Baie 500 mm · Double tiroir)](plans/01_elevations_orthogonales.svg)
-- [Planche 2 — Repérage des 32 pièces, assemblages & joue centrale doublée 30 mm](plans/02_nomenclature_et_assemblages.svg)
-- [Planche 3 — Plan de découpe optimisé sur 2 panneaux (2440 × 1220 mm)](plans/03_plan_de_decoupe_panneaux.svg)
-- [Dossier d'atelier imprimable tout-en-un (HTML / PDF)](Bureau_PC_Plan_Atelier_Imprimable.html)
+**Plans techniques d'atelier (4 planches paysage `1680 × 1080`) :**
+- [Planche 1 / 4 — Élévations orthogonales & vue de dessus (1500×1500 mm · Baie 500 mm · Double tiroir)](plans/01_elevations_orthogonales.svg)
+- [Planche 2 / 4 — Repérage des 32 pièces, assemblages & joue centrale doublée 30 mm](plans/02_nomenclature_et_assemblages.svg)
+- [Planche 3 / 4 — Plan de découpe (1 / 2) : Panneau 1 (`2440 × 1220 mm`, 14 pièces)](plans/03_plan_decoupe_panneau_1.svg)
+- [Planche 4 / 4 — Plan de découpe (2 / 2) : Panneau 2 (15 pièces) & Panneau mince `4 mm` (3 pièces)](plans/04_plan_decoupe_panneau_2.svg)
+- [Rendu 3D en Perspective — Vue Studio Produit (Chêne Sonoma)](plans/05_rendu_3d_perspective_studio.jpg)
+- [Rendu 3D en Perspective — Mise en Situation Double Écran `27"` & Tiroir sur Coulisses](plans/06_rendu_3d_perspective_double_ecran_27.jpg)
+- [Dossier d'atelier imprimable tout-en-un (6 pages paysage HTML / PDF)](Bureau_PC_Plan_Atelier_Imprimable.html)
 
 ---
 
-## 1. Présentation du Projet & Cotes Clés (Rév. 4.0)
+## 1. Présentation du Projet & Cotes Clés (Rév. 4.1)
 
 Ce dossier technique fournit l'ingénierie complète et vérifiée sans collision d'un bureau informatique **`1500 × 450 × 1500 mm`** dimensionné pour **deux écrans `27"` (`450 mm` de hauteur)** comprenant :
 - Un **plan de travail double-écran** de `1260 × 450 mm` avec une **baie écrans libre de `1230 L × 500 H mm`** (**`+50 mm`** de garde au-dessus de deux écrans `27"` de `450 mm` ; `1221 × 494 mm` en `18 mm`, soit `+44 mm` de garde)
@@ -109,11 +112,11 @@ Toutes les **32 pièces** (29 panneaux `15 mm` + 3 panneaux minces `4 mm`) sont 
 
 ## 4. Plaquage de Chants & Plan de Découpe Optimisé (`2440 × 1220 mm`)
 
-- **Chants visibles obligatoires (bleus sur Planche 3) :** **`22,29 ml`** nets → **Rouleau de `30 m`**.
+- **Chants visibles obligatoires (bleus sur Planches 3 & 4) :** **`22,29 ml`** nets → **Rouleau de `30 m`**.
 - **Plaquage intégral anti-humidité (tous chants) :** **`37,98 ml`** nets → **Rouleau de `50 m`**.
 - **Règle de pré-fraisage :** Débit exact en chant fin `0,4–0,5 mm` ; déduire `2,0 mm` par chant plaqué en ABS épais `2,0 mm` (impératif sur `D1G`/`D1D` pour conserver les jeux `3 / 4 / 3 mm`).
 
-### Découpe sur 2 Panneaux (`3,2 mm` de trait de scie — voir [Planche 3](plans/03_plan_de_decoupe_panneaux.svg))
+### Découpe sur 2 Panneaux (`3,2 mm` de trait de scie — voir [Planche 3 (Panneau 1)](plans/03_plan_decoupe_panneau_1.svg) & [Planche 4 (Panneau 2 + 4 mm)](plans/04_plan_decoupe_panneau_2.svg))
 - **Panneau 1 (`2440 × 1220 mm` — 14 pièces, rendement `80,6 %`) :**
   - **Bande 1 (`450 mm`) :** `A1 (1260)`, `A2 (735)`, `A7 (240)`.
   - **Bande 2 (`450 mm`) :** Gauche : `A3 (735)`, `A6 (440)`, `A8 (225)`. Bloc droit (1 bande de `150 mm`) : **`B4 (500) + B7 (225) + B8 (225)`** *(laisse une chute utile de `~1030 × 297 mm` !)*.

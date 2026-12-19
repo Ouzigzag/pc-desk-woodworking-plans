@@ -1,17 +1,20 @@
 # Wide PC Desk with 3-Cubby Hutch, CPU Bay & Twin Side-by-Side Drawers — Full Woodworking Specifications
 
-**Document Version:** 4.0 *(Overall `1500 × 450 × 1500 mm`, **`500 mm` Monitor Bay for Dual `27"` Monitors**, 3 Top Hutch Cubbies, Twin Side-by-Side Drawers on Metal Ball-Bearing Slides)*  
+**Document Version:** 4.1 *(Overall `1500 × 450 × 1500 mm`, **`500 mm` Monitor Bay for Dual `27"` Monitors**, 3 Top Hutch Cubbies, Twin Side-by-Side Drawers; **Cutting Diagram Split into 2 Print-Ready Landscape Sheets**)*  
 **Primary Panel Specification:** `15 mm` Sonoma Oak Melamine-Faced Chipboard (MFC) / Engineered Wood  
 **Recommended Heavy-Duty Alternative:** `18 mm` (`3/4"`) MFC, Oak-Veneered MDF, or Baltic Birch Plywood *(Appendix A — `+73%` stiffness across `1230 mm` span)*  
-**Technical Shop Drawings:**
-- [Sheet 1 — Orthographic Elevations & Plan View (1500×1500 mm · 500 mm Bay · Twin Drawers)](drawings/01_orthographic_elevations.svg)
-- [Sheet 2 — Part ID Callouts (32 Panels), Joinery & Laminated 30 mm Center Divider Details](drawings/02_part_callout_and_joinery.svg)
-- [Sheet 3 — Optimized 2-Sheet Cutting Layout (2440 × 1220 mm)](drawings/03_sheet_cut_layout.svg)
-- [Printable All-in-One Shop Blueprint](PC_Desk_Shop_Blueprint.html)
+**Technical Shop Drawings (4 Landscape Sheets — `1680 × 1080`):**
+- [Sheet 1 of 4 — Orthographic Elevations & Plan View (1500×1500 mm · 500 mm Bay · Twin Drawers)](drawings/01_orthographic_elevations.svg)
+- [Sheet 2 of 4 — Part ID Callouts (32 Panels), Joinery & Laminated 30 mm Center Divider Details](drawings/02_part_callout_and_joinery.svg)
+- [Sheet 3 of 4 — Cutting Layout Part 1: Sheet 1 (`2440 × 1220 mm`, 14 Parts)](drawings/03_sheet1_cut_layout.svg)
+- [Sheet 4 of 4 — Cutting Layout Part 2: Sheet 2 (15 Parts) & `4 mm` HDF Half-Sheet (3 Parts)](drawings/04_sheet2_cut_layout.svg)
+- [3D Perspective Render — Clean Studio Product View (Sonoma Oak)](drawings/05_3d_perspective_studio.jpg)
+- [3D Perspective Render — Staged Dual `27"` Monitor Setup & Open Metal-Slide Drawer](drawings/06_3d_perspective_dual_27_setup.jpg)
+- [Printable All-in-One Shop Blueprint (6 Print-Ready Landscape Pages)](PC_Desk_Shop_Blueprint.html)
 
 ---
 
-## 1. Project Overview & Key Dimensions (Rev 4.0)
+## 1. Project Overview & Key Dimensions (Rev 4.1)
 
 This specification provides complete, zero-collision shop engineering for a **`1500 × 450 × 1500 mm`** PC workstation desk sized specifically for **dual `27"` monitors (`450 mm` tall)** and featuring:
 - A **`1260 × 450 mm`** dual-monitor desktop work surface with a **`1230 W × 500 H mm`** clear monitor bay (`+50 mm` clearance above `450 mm` tall `27"` displays; `1221 × 494 mm` in `18 mm` stock — `+44 mm` clearance)
@@ -109,11 +112,11 @@ All **32 panels** (29 primary `15 mm` panels + 3 thin `4 mm` panels) are 3D-veri
 
 ## 4. Edge Banding & Optimized 2-Sheet Cutting Plan
 
-- **Mandatory Visible Edges (Blue on Sheet 3):** **`22.29 m`** net → **Order `30 m` roll** (includes ~25% trim margin).
+- **Mandatory Visible Edges (Blue on Sheets 3 & 4):** **`22.29 m`** net → **Order `30 m` roll** (includes ~25% trim margin).
 - **Full Moisture-Sealed Build (All exposed + rear + floor + drawer bottom edges):** **`37.98 m`** net → **Order `50 m` roll**.
 - **Pre-Milling Rule:** Cut to exact table sizes for `0.4–0.5 mm` thin tape; pre-mill `2.0 mm` off banded edges if using `2.0 mm` thick ABS tape (critical on `D1L`/`D1R` so the `3 / 4 / 3 mm` horizontal reveals stay exact!).
 
-### Cutting Breakdown (`2440 × 1220 mm` Sheets, `3.2 mm` Kerf — See [Sheet 3](drawings/03_sheet_cut_layout.svg))
+### Cutting Breakdown (`2440 × 1220 mm` Sheets, `3.2 mm` Kerf — See [Sheet 3 (Sheet 1)](drawings/03_sheet1_cut_layout.svg) & [Sheet 4 (Sheet 2 + 4 mm HDF)](drawings/04_sheet2_cut_layout.svg))
 - **Sheet 1 (`2440 × 1220 mm` — 14 Parts, `80.6%` Yield):**
   - **Strip 1 (`450 mm`):** `A1 (1260)`, `A2 (735)`, `A7 (240)`.
   - **Strip 2 (`450 mm`):** Left: `A3 (735)`, `A6 (440)`, `A8 (225)`. Right block (`150 mm` sub-strip): **`B4 (500) + B7 (225) + B8 (225)`** *(leaves `~1030 × 297 mm` spare!)*.
