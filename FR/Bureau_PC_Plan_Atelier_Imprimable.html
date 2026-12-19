@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bureau PC 1500 mm — Dossier d&apos;Atelier &amp; Plans de Menuiserie (Rév. 2.0)</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --blue: #0f4c81;
+    --wood: #8c6239;
+    --wood-bg: #faf5ee;
+    --teal: #115e59;
+    --border: #cbd5e1;
+    --red: #b91c1c;
+    --green: #0f766e;
+    --bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.48;
+    font-size: 13px;
+  }
+  .toolbar {
+    max-width: 1400px;
+    margin: 0 auto 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+  }
+  .toolbar h1 { margin: 0; font-size: 16px; font-weight: 700; }
+  .toolbar .sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .toolbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    border: 1px solid #475569;
+    background: #334155;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .btn.active { background: #0284c7; border-color: #38bdf8; }
+  .btn.print { background: #0f766e; border-color: #14b8a6; }
+  .btn:hover { filter: brightness(1.1); }
+
+  .page {
+    max-width: 1400px;
+    margin: 0 auto 24px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  .sheet-page { padding: 14px; }
+  .blueprint-svg { width: 100%; height: auto; display: block; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 5px;
+  }
+  h3 { margin: 14px 0 6px; font-size: 13.5px; color: var(--ink); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--wood-bg);
+    border: 1px solid #e2d4be;
+    border-left: 4px solid var(--wood);
+    padding: 9px 12px;
+    border-radius: 6px;
+  }
+  .kpi.drawer-kpi {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+    border-left-color: var(--teal);
+  }
+  .kpi .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 2px; font-family: "SF Mono", Menlo, Consolas, monospace; }
+  .kpi .note { font-size: 10.5px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 700; }
+  td.num, th.num { text-align: right; font-family: "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; }
+  td.code { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 700; text-align: center; color: var(--blue); white-space: nowrap; }
+  tr.sub-hdr td { background: #eef2f6; font-weight: 700; color: var(--blue); }
+  tr.sub-hdr-d td { background: #e6f6f4; font-weight: 700; color: var(--teal); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .callout { border-left: 4px solid var(--blue); background: #f8fafc; padding: 9px 13px; border-radius: 4px; margin: 10px 0; font-size: 12px; }
+  .callout.warn { border-left-color: var(--red); background: #fef2f2; }
+
+  .spec-18 { display: none; }
+  body.mode-18 .spec-15 { display: none; }
+  body.mode-18 .spec-18 { display: table-row-group; }
+  body.mode-18 .spec-18-inline { display: inline; }
+  body:not(.mode-18) .spec-18-inline { display: none; }
+  body.mode-18 .spec-15-inline { display: none; }
+
+  ul.checklist { list-style: none; padding-left: 0; margin: 6px 0; }
+  ul.checklist li { padding: 3.5px 0; display: flex; gap: 8px; align-items: flex-start; }
+  ul.checklist input { margin-top: 2px; }
+
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 10.5px; }
+    .toolbar { display: none !important; }
+    .page {
+      box-shadow: none;
+      margin: 0;
+      padding: 7mm;
+      border-radius: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .sheet-page { padding: 4mm; }
+    @page { size: landscape; margin: 5mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>Bureau PC 1500 × 450 × 1400 mm — Surmeuble 3 Cases &amp; Tiroir Coulisses Métalliques (Rév. 2.0)</h1>
+    <div class="sub">26 pièces vérifiées sans collision · 1,5 à 2 panneaux 2440×1220 (ou 1× EU 2800×2070) · Coulisses à billes 350 mm</div>
+  </div>
+  <div class="toolbar-actions">
+    <button class="btn active" id="btn15" onclick="setMode(15)">Spéc. 15 mm</button>
+    <button class="btn" id="btn18" onclick="setMode(18)">Spéc. 18 mm (Recommandée)</button>
+    <button class="btn print" onclick="window.print()">Imprimer / Enregistrer PDF</button>
+  </div>
+</div>
+
+<!-- PAGE 1 : SYNTHÈSE & NOMENCLATURE DE DÉBIT 26 PIÈCES -->
+<div class="page">
+  <h2>1. Synthèse du Projet &amp; Nomenclature de Débit — 26 Pièces (<span class="spec-15-inline">Panneau 15 mm</span><span class="spec-18-inline">Panneau 18 mm — Recommandé (+73 % rigidité)</span>)</h2>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Encombrement Total</div><div class="val">1500 × 450 × 1400 mm</div><div class="note">Plateau à 750 mm · Prof. surmeuble 150 mm</div></div>
+    <div class="kpi"><div class="lbl">3× Cases Supérieures</div><div class="val"><span class="spec-15-inline">480 × 220 mm (×3)</span><span class="spec-18-inline">476 × 220 mm (×3)</span></div><div class="note">Prof. utile 146 mm · Fond HDF 4 mm feuilluré</div></div>
+    <div class="kpi drawer-kpi"><div class="lbl">Tiroir Sous Plateau</div><div class="val">Façade 680 × 102 mm</div><div class="note"><span class="spec-15-inline">Utile : 594×320×68 · Genoux : 630 mm</span><span class="spec-18-inline">Utile : 582×314×68 · Genoux : 627 mm</span></div></div>
+    <div class="kpi drawer-kpi"><div class="lbl">Coulisses Métalliques</div><div class="val">350 mm à billes (45 kg)</div><div class="note">Sortie totale H 45 × ép. 12,7 mm (jeu 13 mm/côté)</div></div>
+    <div class="kpi"><div class="lbl">Écrans &amp; Niche UC</div><div class="val"><span class="spec-15-inline">1230×400 | 225×415</span><span class="spec-18-inline">1221×394 | 225×415</span></div><div class="note">Double écran + niche tour PC ventilée</div></div>
+    <div class="kpi"><div class="lbl">Approvisionnement</div><div class="val">1,5–2× 2440×1220</div><div class="note">3,18 m² net · Tient sur 1× panneau EU 2800×2070 !</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:48px;text-align:center;">Rep.</th>
+        <th>Désignation de la pièce</th>
+        <th style="width:36px;text-align:center;">Qté</th>
+        <th class="num">Long. L (Fil)</th>
+        <th class="num">Larg. l</th>
+        <th class="num">Ép.</th>
+        <th>Chants plaqués (Gras = Visibles)</th>
+        <th>Usinages &amp; Notes d&apos;atelier</th>
+      </tr>
+    </thead>
+
+    <!-- DÉBIT 15 MM -->
+    <tbody class="spec-15">
+      <tr class="sub-hdr"><td colspan="8">Sous-ensemble A — Caisson Bas &amp; Niche Tour PC (8 pièces · Panneau 15 mm)</td></tr>
+      <tr><td class="code">A1</td><td>Plateau de bureau</td><td style="text-align:center;">1</td><td class="num">1260 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant, Gauche, Droite</strong> ; Arrière</td><td>Z=735–750 · Perçages décalés (Dét. A) ; passe-câbles Ø60 opt. X=1175</td></tr>
+      <tr><td class="code">A2</td><td>Montant latéral gauche</td><td style="text-align:center;">1</td><td class="num">735 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=0–15 · Étanchéifier le chant bas (sol)</td></tr>
+      <tr><td class="code">A3</td><td>Montant intermédiaire</td><td style="text-align:center;">1</td><td class="num">735 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=1245–1260 · A4/A5 face gauche ; A7/A8 face droite</td></tr>
+      <tr><td class="code">A4</td><td>Bandeau arrière supérieur</td><td style="text-align:center;">1</td><td class="num">1230 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Bas</strong> ; Haut</td><td>Z=585–735 · Retrait 35 mm (P=35–50) ; reçoit vis J28 dans D6G/D6D</td></tr>
+      <tr><td class="code">A5</td><td>Traverse basse arrière</td><td style="text-align:center;">1</td><td class="num">1230 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Haut, Bas</strong></td><td>Z=60–210 · Retrait 35 mm (P=35–50)</td></tr>
+      <tr><td class="code">A6</td><td>Côté bas droit (niche UC)</td><td style="text-align:center;">1</td><td class="num">440 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=1485–1500 · Coiffé par A7</td></tr>
+      <tr><td class="code">A7</td><td>Dessus de niche UC</td><td style="text-align:center;">1</td><td class="num">240 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant, Droite</strong> ; Arrière</td><td>Z=440–455 · Coiffe A6, vient contre A3 ; perçages décalés</td></tr>
+      <tr><td class="code">A8</td><td>Fond de niche UC</td><td style="text-align:center;">1</td><td class="num">225 mm</td><td class="num">450 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=10–25 · Surélevé de 10 mm du sol (415 mm utile UC)</td></tr>
+
+      <tr class="sub-hdr"><td colspan="8">Sous-ensemble B — Surmeuble 3 Cases &amp; Étagères Droites (9 pièces 15 mm + 1 Fond 4 mm)</td></tr>
+      <tr><td class="code">B1</td><td>Dessus de surmeuble</td><td style="text-align:center;">1</td><td class="num">1500 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant, Gauche, Droite</strong> ; Arrière</td><td>Z=1385–1400 · Feuillure arr. 4×8 mm (arrêt à 7 mm) ; 3× équerres murales</td></tr>
+      <tr><td class="code">B2</td><td>Montant haut gauche</td><td style="text-align:center;">1</td><td class="num">635 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=0–15 · <strong>Feuillure ARRÊTÉE</strong> 4×8 mm (Z=1157–1385 uniquement !)</td></tr>
+      <tr><td class="code">B3</td><td>Montant haut droit</td><td style="text-align:center;">1</td><td class="num">930 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=1485–1500 · <strong>Feuillure ARRÊTÉE</strong> 4×8 mm (Z=1157–1385 uniquement !)</td></tr>
+      <tr><td class="code">B4</td><td>Montant intérieur haut</td><td style="text-align:center;">1</td><td class="num">400 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=1245–1260 · Perçages décalés J14/J22 (Détail B)</td></tr>
+      <tr><td class="code">B5</td><td>Tablette principale sup.</td><td style="text-align:center;">1</td><td class="num">1470 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=1150–1165 · Feuillure débouchante 4×8 mm arête haute arrière</td></tr>
+      <tr><td class="code">B6a/b</td><td>Séparations sup. (G &amp; D)</td><td style="text-align:center;">2</td><td class="num">220 mm</td><td class="num">146 mm</td><td class="num">15 mm</td><td><strong>Avant</strong></td><td>X=495–510 &amp; 990–1005 · <strong>Recoupées 4 mm</strong> ; collées sous serrage (suspentes)</td></tr>
+      <tr><td class="code">B7</td><td>Tablette médiane droite</td><td style="text-align:center;">1</td><td class="num">225 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=950–965 · 185 mm libres dessus &amp; dessous</td></tr>
+      <tr><td class="code">B8</td><td>Tablette basse droite</td><td style="text-align:center;">1</td><td class="num">225 mm</td><td class="num">150 mm</td><td class="num">15 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=750–765 · Dessous affleurant A1 ; J22 décalé à P=55, 95</td></tr>
+      <tr><td class="code" style="color:var(--red);">B9</td><td>Fond des cases supérieures</td><td style="text-align:center;">1</td><td class="num">1485 mm</td><td class="num">235 mm</td><td class="num">4 mm</td><td>Aucun (en feuillure)</td><td>HDF stratifié / CP 4 mm · Collé + pointé sur B1, B2, B3, B5, B6a, B6b</td></tr>
+
+      <tr class="sub-hdr-d"><td colspan="8">Sous-ensemble D — Tiroir Suspendu sur Coulisses Métalliques (7 pièces 15 mm + 1 Fond 4 mm)</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D1</td><td>Façade tiroir en applique</td><td style="text-align:center;">1</td><td class="num">680 mm</td><td class="num">102 mm</td><td class="num">15 mm</td><td><strong>4 chants (H, B, G, D)</strong></td><td>X=290–970, Z=630–732, P=435–450 (jeu haut 3 mm ; poignée 128 mm)</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D2</td><td>Contre-façade de tiroir</td><td style="text-align:center;">1</td><td class="num">594 mm</td><td class="num">80 mm</td><td class="num">15 mm</td><td><strong>Haut</strong> ; Bas</td><td>Rainure 4×8 mm à 8 mm du bas · 4× trous Ø6 mm de réglage (vis Ø4×25)</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D3G/D</td><td>Côtés de caisson (G &amp; D)</td><td style="text-align:center;">2</td><td class="num">350 mm</td><td class="num">80 mm</td><td class="num">15 mm</td><td><strong>Haut</strong> ; Bas</td><td>Caisson ext. 624×350×80 · Rainure 4×8 mm à 8 mm · Coulisses 350 mm (Z=680)</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D4</td><td>Dos de caisson de tiroir</td><td style="text-align:center;">1</td><td class="num">594 mm</td><td class="num">80 mm</td><td class="num">15 mm</td><td><strong>Haut</strong> ; Bas</td><td>P=85–100 (jeu 35 mm devant bandeau A4) · Rainure 4×8 mm à 8 mm</td></tr>
+      <tr><td class="code" style="color:var(--red);">D5</td><td>Fond de tiroir</td><td style="text-align:center;">1</td><td class="num">608 mm</td><td class="num">334 mm</td><td class="num">4 mm</td><td>Aucun (en rainure)</td><td>HDF / CP 4 mm en rainures 4×8 mm · Hauteur utile intérieure = 68 mm</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D6G/D</td><td>Joues de suspension (×2)</td><td style="text-align:center;">2</td><td class="num">385 mm</td><td class="num">105 mm</td><td class="num">15 mm</td><td><strong>Bas</strong> ; Avant</td><td>X=290–305 &amp; 955–970 (lumière 650) · Tourillons A1 + vis arr. depuis A4</td></tr>
+    </tbody>
+
+    <!-- DÉBIT 18 MM RECOMMANDÉ -->
+    <tbody class="spec-18">
+      <tr class="sub-hdr"><td colspan="8">Sous-ensemble A — Caisson Bas &amp; Niche Tour PC (8 pièces · Panneau 18 mm — +73 % rigidité)</td></tr>
+      <tr><td class="code">A1</td><td>Plateau de bureau</td><td style="text-align:center;">1</td><td class="num"><strong>1257 mm</strong></td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant, Gauche, Droite</strong> ; Arrière</td><td>Z=732–750 · Perçage face 12 mm / chant 18,5 mm</td></tr>
+      <tr><td class="code">A2</td><td>Montant latéral gauche</td><td style="text-align:center;">1</td><td class="num"><strong>732 mm</strong></td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=0–18 · Axe X=9 mm</td></tr>
+      <tr><td class="code">A3</td><td>Montant intermédiaire</td><td style="text-align:center;">1</td><td class="num"><strong>732 mm</strong></td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=1239–1257 · Passage jambes = 1221 mm</td></tr>
+      <tr><td class="code">A4</td><td>Bandeau arrière supérieur</td><td style="text-align:center;">1</td><td class="num"><strong>1221 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Bas</strong> ; Haut</td><td>Z=582–732 · Retrait 35 mm (P=35–53)</td></tr>
+      <tr><td class="code">A5</td><td>Traverse basse arrière</td><td style="text-align:center;">1</td><td class="num"><strong>1221 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Haut, Bas</strong></td><td>Z=60–210 · Retrait 35 mm</td></tr>
+      <tr><td class="code">A6</td><td>Côté bas droit (niche UC)</td><td style="text-align:center;">1</td><td class="num"><strong>443 mm</strong></td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière, Bas</td><td>X=1482–1500 · Conserve 415 mm utile UC !</td></tr>
+      <tr><td class="code">A7</td><td>Dessus de niche UC</td><td style="text-align:center;">1</td><td class="num"><strong>243 mm</strong></td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant, Droite</strong> ; Arrière</td><td>Z=443–461 · Niche intermédiaire = 289 mm</td></tr>
+      <tr><td class="code">A8</td><td>Fond de niche UC</td><td style="text-align:center;">1</td><td class="num">225 mm</td><td class="num">450 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=10–28 · Conserve niche UC 225×415 mm !</td></tr>
+
+      <tr class="sub-hdr"><td colspan="8">Sous-ensemble B — Surmeuble 3 Cases &amp; Étagères Droites (9 pièces 18 mm + 1 Fond 4 mm)</td></tr>
+      <tr><td class="code">B1</td><td>Dessus de surmeuble</td><td style="text-align:center;">1</td><td class="num">1500 mm</td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant, Gauche, Droite</strong> ; Arrière</td><td>Z=1382–1400 · Feuillure arrière 4×8 mm</td></tr>
+      <tr><td class="code">B2</td><td>Montant haut gauche</td><td style="text-align:center;">1</td><td class="num"><strong>632 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=0–18 · Feuillure ARRÊTÉE 4×8 mm (Z=1153–1382)</td></tr>
+      <tr><td class="code">B3</td><td>Montant haut droit</td><td style="text-align:center;">1</td><td class="num"><strong>921 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=1482–1500 · Feuillure ARRÊTÉE 4×8 mm (Z=1153–1382)</td></tr>
+      <tr><td class="code">B4</td><td>Montant intérieur haut</td><td style="text-align:center;">1</td><td class="num"><strong>394 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>X=1239–1257 · Baie écrans = 1221×394 mm</td></tr>
+      <tr><td class="code">B5</td><td>Tablette principale sup.</td><td style="text-align:center;">1</td><td class="num"><strong>1464 mm</strong></td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Z=1144–1162 · Feuillure débouchante 4×8 mm</td></tr>
+      <tr><td class="code">B6a/b</td><td>Séparations sup. (×2)</td><td style="text-align:center;">2</td><td class="num">220 mm</td><td class="num">146 mm</td><td class="num">18 mm</td><td><strong>Avant</strong></td><td>X=494–512 &amp; 988–1006 · 3× cases = 476×220 mm</td></tr>
+      <tr><td class="code">B7/B8</td><td>Petites tablettes (×2)</td><td style="text-align:center;">2</td><td class="num">225 mm</td><td class="num">150 mm</td><td class="num">18 mm</td><td><strong>Avant</strong> ; Arrière</td><td>Petites cases = 225×179 mm chacune</td></tr>
+      <tr><td class="code" style="color:var(--red);">B9</td><td>Fond cases supérieures</td><td style="text-align:center;">1</td><td class="num"><strong>1479 mm</strong></td><td class="num">235 mm</td><td class="num">4 mm</td><td>Aucun (en feuillure)</td><td>HDF stratifié / CP 4 mm en feuillure 4×8 mm</td></tr>
+
+      <tr class="sub-hdr-d"><td colspan="8">Sous-ensemble D — Tiroir Suspendu sur Coulisses Métalliques (7 pièces 18 mm + 1 Fond 4 mm)</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D1</td><td>Façade tiroir en applique</td><td style="text-align:center;">1</td><td class="num">680 mm</td><td class="num">102 mm</td><td class="num">18 mm</td><td><strong>4 chants (H, B, G, D)</strong></td><td>X=288,5–968,5, Z=627–729 · Vis de réglage Ø4×30 mm</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D2/D4</td><td>Contre-façade &amp; Dos (×2)</td><td style="text-align:center;">2</td><td class="num"><strong>582 mm</strong></td><td class="num">80 mm</td><td class="num">18 mm</td><td><strong>Haut</strong> ; Bas</td><td>Rainure 4×8 mm à 8 mm du bas</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D3G/D</td><td>Côtés de caisson (×2)</td><td style="text-align:center;">2</td><td class="num">350 mm</td><td class="num">80 mm</td><td class="num">18 mm</td><td><strong>Haut</strong> ; Bas</td><td>Caisson ext. <strong>618×350×80</strong> (lumière 644 − 26 mm)</td></tr>
+      <tr><td class="code" style="color:var(--red);">D5</td><td>Fond de tiroir</td><td style="text-align:center;">1</td><td class="num"><strong>596 mm</strong></td><td class="num"><strong>328 mm</strong></td><td class="num">4 mm</td><td>Aucun (en rainure)</td><td>HDF / CP 4 mm en rainures 4×8 mm</td></tr>
+      <tr><td class="code" style="color:var(--teal);">D6G/D</td><td>Joues de suspension (×2)</td><td style="text-align:center;">2</td><td class="num"><strong>379 mm</strong></td><td class="num">105 mm</td><td class="num">18 mm</td><td><strong>Bas</strong> ; Avant</td><td>P=53–432 · Lumière 644 · Vis coulisses Ø4×15 mm OK !</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- PAGE 2 : PLANCHE 1 -->
+<div class="page sheet-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1080" class="blueprint-svg">
+  <title>Planche 1 - Élévations orthogonales et vue de dessus (1500 mm)</title>
+  <defs>
+    <marker id="f1_arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1 L 1 5 L 9 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f1_arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f1_arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f1_dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="2.5" fill="#1E293B"/>
+    </marker>
+    <pattern id="f1_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="f1_woodgrain-h" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 3 Q10 1.5 20 3 T40 3 M0 9 Q12 10.5 24 9 T40 9" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+    <pattern id="f1_woodgrain-v" width="12" height="40" patternUnits="userSpaceOnUse">
+      <path d="M3 0 Q1.5 10 3 20 T3 40 M9 0 Q10.5 12 9 24 T9 40" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1680" height="1080" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1652" height="1052" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <rect x="20" y="20" width="1640" height="1040" fill="none" stroke="#1E293B" stroke-width="0.6"/>
+
+<text x="45" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#1E293B">PLANS D&apos;ATELIER ORTHOGONAUX — BUREAU PC 1500 mm, 3 CASES &amp; TIROIR</text>
+<text x="45" y="69" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#475569">Encombrement : 1500 (L) × 450 (P) × 1400 (H) mm | 3× Cases sup. (480 × 220 mm) | Tiroir centré (680 × 102 mm, coulisses 350 mm)</text>
+<g id="f1_front-elevation">
+<line x1="122.5" y1="725.0" x2="769.9" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="141.2" y="150.2" width="610.0" height="91.3" fill="#D6C5B3" stroke="none"/>
+<rect x="141.2" y="150.2" width="610.0" height="91.3" fill="url(#f1_woodgrain-h)" opacity="0.6"/>
+<rect x="141.2" y="420.0" width="510.4" height="62.2" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="141.2" y="420.0" width="510.4" height="62.2" fill="url(#f1_woodgrain-h)"/>
+<rect x="141.2" y="637.9" width="510.4" height="62.2" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="141.2" y="637.9" width="510.4" height="62.2" fill="url(#f1_woodgrain-h)"/>
+<rect x="255.3" y="421.2" width="282.2" height="42.3" fill="#EAD4B4" stroke="#115E59" stroke-width="1.5"/>
+<rect x="255.3" y="421.2" width="282.2" height="42.3" fill="url(#f1_woodgrain-h)"/>
+<rect x="255.3" y="420.0" width="282.2" height="1.2" fill="#334155" opacity="0.65"/>
+<rect x="369.9" y="440.7" width="53.1" height="3.3" rx="1.5" fill="#1E293B"/>
+<rect x="255.3" y="420.0" width="6.2" height="43.6" fill="none" stroke="#115E59" stroke-width="0.7" stroke-dasharray="3,2"/>
+<rect x="531.3" y="420.0" width="6.2" height="43.6" fill="none" stroke="#115E59" stroke-width="0.7" stroke-dasharray="3,2"/>
+<rect x="135.0" y="413.8" width="522.9" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="135.0" y="420.0" width="6.2" height="305.0" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="651.7" y="420.0" width="6.2" height="305.0" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="751.3" y="542.4" width="6.2" height="182.6" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="657.9" y="536.2" width="99.6" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="657.9" y="714.6" width="93.4" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="135.0" y="144.0" width="622.5" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="135.0" y="150.2" width="6.2" height="263.5" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="751.3" y="150.2" width="6.2" height="385.9" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="651.7" y="247.8" width="6.2" height="166.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="141.2" y="241.5" width="610.0" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="340.4" y="150.2" width="6.2" height="91.3" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="545.8" y="150.2" width="6.2" height="91.3" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="657.9" y="324.5" width="93.4" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="657.9" y="407.5" width="93.4" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="137.9" y="146.9" width="616.7" height="97.9" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="240.8" y="195.9" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#1E293B">480 × 220</text>
+<text x="446.2" y="195.9" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#1E293B">480 × 220</text>
+<text x="651.7" y="195.9" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#1E293B">480 × 220</text>
+<text x="396.4" y="326.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="700" fill="#475569">ESPACE ÉCRANS (DOUBLE ÉCRAN)</text>
+<text x="396.4" y="341.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#0F4C81">1230 L × 400 H mm</text>
+<text x="396.4" y="454.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#115E59">TIROIR D1 : 680 × 102 (COULISSES 350 mm)</text>
+<text x="396.4" y="552.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="600" fill="#475569">PASSAGE JAMBES</text>
+<text x="396.4" y="567.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">1230 L × 630 H sous tiroir (735 H côtés)</text>
+<text x="704.6" y="627.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">NICHE UC</text>
+<text x="704.6" y="641.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 415</text>
+<text x="704.6" y="475.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 295</text>
+<text x="704.6" y="369.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 185</text>
+<text x="704.6" y="286.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 185</text>
+<text x="704.6" y="710.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="600" fill="#B91C1C">Jeu sol 10 ↓</text>
+<line x1="135.0" y1="141.0" x2="135.0" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="757.5" y1="141.0" x2="757.5" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="135.0" y1="120.0" x2="757.5" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="378.1" y="106.8" width="136.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="446.2" y="115.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">1500 (Largeur totale)</text>
+<line x1="141.2" y1="466.6" x2="141.2" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="255.3" y1="466.6" x2="255.3" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="141.2" y1="498.8" x2="255.3" y2="498.8" stroke="#115E59" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="186.0" y="486.3" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="198.3" y="493.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#115E59">275</text>
+<line x1="255.3" y1="466.6" x2="255.3" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="537.5" y1="466.6" x2="537.5" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="255.3" y1="498.8" x2="537.5" y2="498.8" stroke="#115E59" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="325.2" y="486.3" width="142.4" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="396.4" y="493.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#115E59">680 (Façade tiroir D1)</text>
+<line x1="537.5" y1="466.6" x2="537.5" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="651.7" y1="466.6" x2="651.7" y2="503.8" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="537.5" y1="498.8" x2="651.7" y2="498.8" stroke="#115E59" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="582.3" y="486.3" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="594.6" y="493.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#115E59">275</text>
+<line x1="141.2" y1="728.0" x2="141.2" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="651.7" y1="728.0" x2="651.7" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="141.2" y1="753.0" x2="651.7" y2="753.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="328.3" y="739.8" width="136.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="396.4" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">1230 (Passage jambes)</text>
+<line x1="657.9" y1="728.0" x2="657.9" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="751.3" y1="728.0" x2="751.3" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="657.9" y1="753.0" x2="751.3" y2="753.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="692.3" y="739.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="704.6" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">225</text>
+<line x1="135.0" y1="728.0" x2="135.0" y2="784.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="657.9" y1="728.0" x2="657.9" y2="784.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="135.0" y1="779.0" x2="657.9" y2="779.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="325.2" y="765.8" width="142.4" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="396.4" y="774.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">1260 (Largeur plateau)</text>
+<line x1="657.9" y1="728.0" x2="657.9" y2="784.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="757.5" y1="728.0" x2="757.5" y2="784.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="657.9" y1="779.0" x2="757.5" y2="779.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="695.4" y="765.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="707.7" y="774.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">240</text>
+<line x1="132.0" y1="144.0" x2="64.0" y2="144.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="725.0" x2="64.0" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="69.0" y1="144.0" x2="69.0" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 64.0 434.5)">
+  <rect x="-4.1" y="426.3" width="136.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="64.0" y="434.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">1400 (Hauteur totale)</text>
+  </g>
+<line x1="132.0" y1="413.8" x2="98.0" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="725.0" x2="98.0" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="103.0" y1="413.8" x2="103.0" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 98.0 569.4)">
+  <rect x="57.8" y="561.2" width="80.4" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="98.0" y="569.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">750 (Bureau)</text>
+  </g>
+<line x1="132.0" y1="144.0" x2="98.0" y2="144.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="413.8" x2="98.0" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="103.0" y1="144.0" x2="103.0" y2="413.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 98.0 278.9)">
+  <rect x="48.5" y="270.7" width="99.0" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="98.0" y="278.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">650 (Surmeuble)</text>
+  </g>
+<line x1="540.5" y1="463.6" x2="613.1" y2="463.6" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="605.1" y1="725.0" x2="603.1" y2="725.0" stroke="#115E59" stroke-width="0.7" opacity="0.75"/>
+  <line x1="608.1" y1="463.6" x2="608.1" y2="725.0" stroke="#115E59" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 603.1 594.3)">
+  <rect x="544.3" y="587.0" width="117.6" height="11.3" fill="#FFFFFF" opacity="0.9"/>
+  <text x="603.1" y="594.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" font-weight="600" fill="#115E59">630 (Libre genoux)</text>
+  </g>
+<line x1="760.5" y1="150.2" x2="786.5" y2="150.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="241.5" x2="786.5" y2="241.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="781.5" y1="150.2" x2="781.5" y2="241.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 794.5 195.9)">
+  <rect x="782.2" y="187.7" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="794.5" y="195.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">220</text>
+  </g>
+<line x1="760.5" y1="247.8" x2="786.5" y2="247.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="324.5" x2="786.5" y2="324.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="781.5" y1="247.8" x2="781.5" y2="324.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 794.5 286.1)">
+  <rect x="782.2" y="277.9" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="794.5" y="286.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">185</text>
+  </g>
+<line x1="760.5" y1="330.8" x2="786.5" y2="330.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="407.5" x2="786.5" y2="407.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="781.5" y1="330.8" x2="781.5" y2="407.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 794.5 369.1)">
+  <rect x="782.2" y="360.9" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="794.5" y="369.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">185</text>
+  </g>
+<line x1="760.5" y1="413.8" x2="786.5" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="536.2" x2="786.5" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="781.5" y1="413.8" x2="781.5" y2="536.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 794.5 475.0)">
+  <rect x="782.2" y="466.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="794.5" y="475.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">295</text>
+  </g>
+<line x1="760.5" y1="542.4" x2="786.5" y2="542.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="714.6" x2="786.5" y2="714.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="781.5" y1="542.4" x2="781.5" y2="714.6" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 794.5 628.5)">
+  <rect x="782.2" y="620.3" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="794.5" y="628.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">415</text>
+  </g>
+<line x1="760.5" y1="536.2" x2="820.5" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.5" y1="725.0" x2="820.5" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="815.5" y1="536.2" x2="815.5" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 828.5 630.6)">
+  <rect x="779.0" y="622.4" width="99.0" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="828.5" y="630.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">455 (Dessus UC)</text>
+  </g>
+<line x1="196.1" y1="637.9" x2="214.7" y2="637.9" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="196.1" y1="700.1" x2="214.7" y2="700.1" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="209.7" y1="637.9" x2="209.7" y2="700.1" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 204.7 669.0)">
+  <rect x="192.4" y="661.5" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="204.7" y="669.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="196.1" y1="700.1" x2="214.7" y2="700.1" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="196.1" y1="725.0" x2="214.7" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="209.7" y1="700.1" x2="209.7" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <text x="204.7" y="716.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">60</text>
+<text x="446.2" y="807.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">ÉLÉVATION DE FACE (1500 mm)</text>
+</g>
+<g id="f1_left-side-elevation">
+<line x1="949.6" y1="725.0" x2="1157.1" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="960.0" y="420.0" width="186.8" height="305.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="960.0" y="420.0" width="186.8" height="305.0" fill="url(#f1_woodgrain-v)"/>
+<rect x="960.0" y="413.8" width="186.8" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="960.0" y="150.2" width="62.2" height="263.5" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="960.0" y="150.2" width="62.2" height="263.5" fill="url(#f1_woodgrain-v)"/>
+<rect x="960.0" y="144.0" width="62.2" height="6.2" fill="#DFC7A7" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="974.5" y="420.0" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="974.5" y="637.9" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="960.0" y="241.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="960.0" y="146.9" width="1.7" height="97.9" fill="#B91C1C" opacity="0.55"/>
+<rect x="980.8" y="420.0" width="159.8" height="43.6" fill="#E2ECE9" opacity="0.45" stroke="#115E59" stroke-width="1" stroke-dasharray="4,2"/>
+<rect x="995.3" y="433.5" width="145.2" height="18.7" fill="#64748B" opacity="0.35" stroke="#334155" stroke-width="0.9" stroke-dasharray="3,2"/>
+<rect x="1140.5" y="421.2" width="6.2" height="42.3" fill="#EAD4B4" opacity="0.7" stroke="#115E59" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="1063.8" y="471.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#115E59">↑ Tiroir + coulisse 350 mm</text>
+<text x="1063.8" y="483.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#64748B">(jeu arrière 35 mm / A4)</text>
+<text x="985.7" y="669.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#64748B">A5 (retrait 35 mm)</text>
+<line x1="952.5" y1="195.9" x2="960.4" y2="195.9" stroke="#B91C1C" stroke-width="1" marker-end="url(#f1_arrow-red)"/>
+<text x="950.0" y="191.7" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#B91C1C">B9 (HDF 4 mm</text>
+<text x="950.0" y="205.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#B91C1C">en feuillure)</text>
+<text x="1084.5" y="399.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.4" fill="#0F4C81">300 utile avant</text>
+<line x1="960.0" y1="141.0" x2="960.0" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1022.2" y1="141.0" x2="1022.2" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="960.0" y1="120.0" x2="1022.2" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="978.8" y="106.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="991.1" y="115.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">150</text>
+<line x1="1022.2" y1="410.8" x2="1022.2" y2="382.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1146.8" y1="410.8" x2="1146.8" y2="382.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1022.2" y1="387.8" x2="1146.8" y2="387.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="1072.2" y="374.6" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1084.5" y="382.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">300</text>
+<line x1="960.0" y1="728.0" x2="960.0" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1146.8" y1="728.0" x2="1146.8" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="960.0" y1="753.0" x2="1146.8" y2="753.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="1016.3" y="739.8" width="74.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1053.4" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">450 (Prof.)</text>
+<text x="960.0" y="777.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" fill="#475569">ARRIÈRE</text>
+<text x="1146.8" y="777.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" fill="#475569">AVANT</text>
+<text x="1053.4" y="807.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">VUE DE GAUCHE</text>
+</g>
+<g id="f1_right-side-elevation">
+<line x1="1269.6" y1="725.0" x2="1477.1" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="1280.0" y="420.0" width="186.8" height="116.2" fill="#FAF4EA" stroke="#8C6239" stroke-width="0.9" stroke-dasharray="4,2"/>
+<rect x="1280.0" y="413.8" width="186.8" height="6.2" fill="#FAF4EA" stroke="#8C6239" stroke-width="0.9"/>
+<rect x="1280.0" y="542.4" width="186.8" height="182.6" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="1280.0" y="542.4" width="186.8" height="182.6" fill="url(#f1_woodgrain-v)"/>
+<rect x="1280.0" y="536.2" width="186.8" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="1404.5" y="150.2" width="62.2" height="385.9" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="1404.5" y="150.2" width="62.2" height="385.9" fill="url(#f1_woodgrain-v)"/>
+<rect x="1404.5" y="144.0" width="62.2" height="6.2" fill="#DFC7A7" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="1280.0" y="714.6" width="186.8" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1404.5" y="407.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1404.5" y="324.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1404.5" y="241.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="1404.5" y1="141.0" x2="1404.5" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1466.8" y1="141.0" x2="1466.8" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1404.5" y1="120.0" x2="1466.8" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="1423.3" y="106.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1435.6" y="115.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">150</text>
+<line x1="1280.0" y1="728.0" x2="1280.0" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1466.8" y1="728.0" x2="1466.8" y2="758.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1280.0" y1="753.0" x2="1466.8" y2="753.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <rect x="1361.1" y="739.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1373.4" y="748.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">450</text>
+<line x1="1469.8" y1="150.2" x2="1499.8" y2="150.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1469.8" y1="536.2" x2="1499.8" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1494.8" y1="150.2" x2="1494.8" y2="536.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 1507.8 343.2)">
+  <rect x="1461.3" y="335.0" width="92.8" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1507.8" y="343.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">930 (Haut. B3)</text>
+  </g>
+<line x1="1469.8" y1="542.4" x2="1499.8" y2="542.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1469.8" y1="725.0" x2="1499.8" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1494.8" y1="542.4" x2="1494.8" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 1507.8 633.7)">
+  <rect x="1480.0" y="625.5" width="55.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="1507.8" y="633.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">440 (A6)</text>
+  </g>
+<text x="1280.0" y="777.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" fill="#475569">AVANT</text>
+<text x="1466.8" y="777.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" fill="#475569">ARRIÈRE</text>
+<text x="1373.4" y="807.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">VUE DE DROITE</text>
+</g>
+<g id="f1_top-plan-view">
+<rect x="135.0" y="838.0" width="522.9" height="186.8" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="135.0" y="838.0" width="522.9" height="186.8" fill="url(#f1_woodgrain-h)"/>
+<rect x="657.9" y="838.0" width="99.6" height="186.8" fill="#FAF0E1" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="255.3" y="858.8" width="282.2" height="166.0" fill="#E2ECE9" opacity="0.5" stroke="#115E59" stroke-width="1.2" stroke-dasharray="5,3"/>
+<rect x="267.0" y="873.3" width="259.0" height="145.2" fill="none" stroke="#115E59" stroke-width="0.9" stroke-dasharray="3,2"/>
+<rect x="135.0" y="838.0" width="622.5" height="62.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.4"/>
+<rect x="135.0" y="838.0" width="622.5" height="62.2" fill="url(#f1_woodgrain-h)"/>
+<rect x="135.0" y="838.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="651.7" y="838.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="751.3" y="838.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="340.4" y="838.0" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="545.8" y="838.0" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="141.2" y="852.5" width="510.4" height="6.2" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,2"/>
+<circle cx="622.6" cy="918.9" r="12.4" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="622.6" y="946.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#0F766E">Passe-câbles</text>
+<text x="622.6" y="957.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#0F766E">Ø60 (opt.)</text>
+<text x="446.2" y="873.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#5C4033">SURMEUBLE : 1500 × 150 mm (3× CASES DE 480 L)</text>
+<text x="396.4" y="958.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">ZONE DE TRAVAIL LIBRE : 1260 × 300 mm</text>
+<text x="396.4" y="979.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#115E59">[Pointillés : Tiroir 680 L × coulisses 350 mm]</text>
+<text x="707.7" y="962.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#475569">Dessus UC</text>
+<text x="707.7" y="975.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" fill="#0F4C81">240×300</text>
+<line x1="132.0" y1="838.0" x2="104.0" y2="838.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="900.2" x2="104.0" y2="900.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="109.0" y1="838.0" x2="109.0" y2="900.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 104.0 869.1)">
+  <rect x="91.7" y="860.9" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="104.0" y="869.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="132.0" y1="900.2" x2="104.0" y2="900.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="1024.8" x2="104.0" y2="1024.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="109.0" y1="900.2" x2="109.0" y2="1024.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 104.0 962.5)">
+  <rect x="91.7" y="954.3" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="104.0" y="962.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">300</text>
+  </g>
+<line x1="132.0" y1="838.0" x2="70.0" y2="838.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="132.0" y1="1024.8" x2="70.0" y2="1024.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="75.0" y1="838.0" x2="75.0" y2="1024.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f1_arrow-start)" marker-end="url(#f1_arrow-end)"/>
+  <g transform="rotate(-90 70.0 931.4)">
+  <rect x="57.7" y="923.2" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="70.0" y="931.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">450</text>
+  </g>
+<text x="446.2" y="1045.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">VUE DE DESSUS (EMPRISE AU SOL)</text>
+</g>
+
+  <g id="f1_legend" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.8">
+    <rect x="785" y="845" width="295" height="195" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="797" y="866" font-size="10.8" font-weight="700" fill="#1E293B">LÉGENDE &amp; NOTES TECHNIQUES (RÉV. 2.0)</text>
+    <rect x="797" y="878" width="16" height="10" fill="#F3E5D0" stroke="#8C6239" stroke-width="1"/>
+    <text x="819" y="887" fill="#1E293B">Sous-ensemble A : Caisson bas (A1–A8)</text>
+    <rect x="797" y="895" width="16" height="10" fill="#E6DEC8" stroke="#5C4033" stroke-width="1"/>
+    <text x="819" y="904" fill="#1E293B">Sous-ensemble B : Surmeuble 3 cases</text>
+    <rect x="797" y="912" width="16" height="10" fill="#E2ECE9" stroke="#115E59" stroke-width="1"/>
+    <text x="819" y="921" fill="#1E293B">Sous-ensemble D : Tiroir sur coulisses</text>
+    <text x="797" y="943" font-size="9.2" fill="#475569">• 3 cases sup. : 480×220 (15mm) / 476 (18mm)</text>
+    <text x="797" y="960" font-size="9.2" fill="#475569">• Tiroir : coulisses à billes 350 mm (45 kg)</text>
+    <text x="797" y="977" font-size="9.2" fill="#475569">• Joues D6G/D6D liées A1→A4 (anti-flèche)</text>
+    <text x="797" y="994" font-size="9.2" fill="#475569">• Caisson B1+B5+B6a/b+B9 = poutre rigide</text>
+    <text x="797" y="1012" font-size="9.2" font-weight="700" fill="#B91C1C">• SÉCURITÉ : 3× équerres murales sur B1</text>
+    <text x="797" y="1029" font-size="9.2" fill="#475569">• Ép. 18 mm recommandée pour charge lourde</text>
+  </g>
+
+
+  <g id="f1_title-block" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1090" y="976" width="570" height="84" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.2"/>
+    <line x1="1090" y1="1006" x2="1660" y2="1006" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1510" y1="976" x2="1510" y2="1060" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1090" y1="1034" x2="1510" y2="1034" stroke="#1E293B" stroke-width="0.6"/>
+    <text x="1102" y="996" font-size="12.2" font-weight="700" fill="#1E293B">BUREAU PC 1500 mm — SURMEUBLE 3 CASES &amp; TIROIR MÉTAL</text>
+    <text x="1102" y="1025" font-size="11.5" font-weight="600" fill="#0F4C81">ÉLÉVATIONS ORTHOGONALES &amp; VUE DE DESSUS</text>
+    <text x="1102" y="1050" font-size="9.3" fill="#475569">Bureau 1500×450×1400 mm | 3× Cases sup. + Tiroir coulisses métal</text>
+    <text x="1585" y="996" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">PLANCHE 1 / 3</text>
+    <text x="1585" y="1025" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">ÉCHELLE ~1:10</text>
+    <text x="1585" y="1049" text-anchor="middle" font-size="9.3" fill="#475569">RÉV. 2.0 · UNITÉS : mm</text>
+  </g>
+
+</svg></div>
+
+<!-- PAGE 3 : PLANCHE 2 -->
+<div class="page sheet-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1080" class="blueprint-svg">
+  <title>Planche 2 - Nomenclature des 26 pièces, assemblages et tiroir sur coulisses</title>
+  <defs>
+    <marker id="f2_arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1 L 1 5 L 9 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f2_arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f2_arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f2_dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="2.5" fill="#1E293B"/>
+    </marker>
+    <pattern id="f2_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="f2_woodgrain-h" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 3 Q10 1.5 20 3 T40 3 M0 9 Q12 10.5 24 9 T40 9" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+    <pattern id="f2_woodgrain-v" width="12" height="40" patternUnits="userSpaceOnUse">
+      <path d="M3 0 Q1.5 10 3 20 T3 40 M9 0 Q10.5 12 9 24 T9 40" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1680" height="1080" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1652" height="1052" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <rect x="20" y="20" width="1640" height="1040" fill="none" stroke="#1E293B" stroke-width="0.6"/>
+
+<text x="45" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#1E293B">REPÉRAGE DES 26 PIÈCES, ASSEMBLAGES &amp; DÉTAILS DU TIROIR MÉTALLIQUE</text>
+<text x="45" y="69" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#475569">Toutes les 26 pièces repérées (A1–A8, B1–B9, D1–D6D) | Perçages décalés sans traversée &amp; coupes coulisses à billes 350 mm</text>
+<g id="f2_part-id-map">
+<text x="432.0" y="114" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="700" fill="#1E293B">PLAN DE REPÉRAGE DE FACE (26 PIÈCES · 1500 mm)</text>
+<line x1="182.4" y1="800.0" x2="681.6" y2="800.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="5,3"/>
+<rect x="196.8" y="356.8" width="470.4" height="70.4" fill="#D6C5B3" stroke="none"/>
+<rect x="196.8" y="564.8" width="393.6" height="48.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="196.8" y="732.8" width="393.6" height="48.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="284.8" y="565.8" width="217.6" height="32.6" fill="#EAD4B4" stroke="#115E59" stroke-width="1.5"/>
+<rect x="373.1" y="580.8" width="41.0" height="2.6" rx="1.5" fill="#1E293B"/>
+<rect x="284.8" y="564.8" width="4.8" height="33.6" fill="none" stroke="#115E59" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="497.6" y="564.8" width="4.8" height="33.6" fill="none" stroke="#115E59" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="192.0" y="560.0" width="403.2" height="4.8" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="192.0" y="564.8" width="4.8" height="235.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="590.4" y="564.8" width="4.8" height="235.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="667.2" y="659.2" width="4.8" height="140.8" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="595.2" y="654.4" width="76.8" height="4.8" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="595.2" y="792.0" width="72.0" height="4.8" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.15"/>
+<rect x="192.0" y="352.0" width="480.0" height="4.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="192.0" y="356.8" width="4.8" height="203.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="667.2" y="356.8" width="4.8" height="297.6" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="590.4" y="432.0" width="4.8" height="128.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="196.8" y="427.2" width="470.4" height="4.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="350.4" y="356.8" width="4.8" height="70.4" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="508.8" y="356.8" width="4.8" height="70.4" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="595.2" y="491.2" width="72.0" height="4.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="595.2" y="555.2" width="72.0" height="4.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.15"/>
+<rect x="365.7" y="383.5" width="27" height="17" rx="3" fill="#B91C1C"/>
+<text x="379.2" y="395.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B9</text>
+<text x="397.7" y="395.8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#1E293B">Fond 4 mm (1485×235)</text>
+<rect x="300.1" y="748.3" width="27" height="17" rx="3" fill="#8C6239"/>
+<text x="313.6" y="760.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A5</text>
+<text x="332.1" y="760.6" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#1E293B">Traverse basse (1230×150)</text>
+<line x1="194.4" y1="354.6" x2="169.6" y2="331.2" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="143.6" y="322.7" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="156.6" y="335.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B1</text>
+<text x="139.6" y="335.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Dessus 1500×150</text>
+<line x1="194.4" y1="473.6" x2="169.6" y2="473.6" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="143.6" y="465.1" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="156.6" y="477.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B2</text>
+<text x="139.6" y="477.4" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Mont. haut G 635×150</text>
+<line x1="194.4" y1="562.6" x2="169.6" y2="562.6" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="143.6" y="554.1" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="156.6" y="566.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A1</text>
+<text x="139.6" y="566.4" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Plateau 1260×450</text>
+<line x1="194.4" y1="672.0" x2="169.6" y2="672.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="143.6" y="663.5" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="156.6" y="675.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A2</text>
+<text x="139.6" y="675.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Mont. bas G 735×450</text>
+<line x1="352.6" y1="392.0" x2="324.8" y2="329.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="292.8" y="320.5" width="32" height="17" rx="3" fill="#5C4033"/>
+<text x="308.8" y="332.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B6a</text>
+<text x="288.8" y="332.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Sép. G 220×146</text>
+<line x1="511.0" y1="392.0" x2="534.4" y2="329.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="534.4" y="320.5" width="32" height="17" rx="3" fill="#5C4033"/>
+<text x="550.4" y="332.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B6b</text>
+<text x="570.4" y="332.8" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Sép. D 220×146</text>
+<line x1="393.6" y1="429.8" x2="393.6" y2="465.6" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="393.6" y="457.1" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="406.6" y="469.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B5</text>
+<text x="423.6" y="469.4" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Tablette sup. 1470×150</text>
+<line x1="592.6" y1="504.0" x2="524.8" y2="504.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="498.8" y="495.5" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="511.8" y="507.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B4</text>
+<text x="494.8" y="507.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Mont. int. 400×150</text>
+<line x1="240.0" y1="593.6" x2="256.0" y2="644.8" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="256.0" y="636.3" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="269.0" y="648.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A4</text>
+<text x="286.0" y="648.6" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Bandeau arr. 1230×150</text>
+<line x1="393.6" y1="595.2" x2="393.6" y2="644.8" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="393.6" y="636.3" width="26" height="17" rx="3" fill="#115E59"/>
+<text x="406.6" y="648.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">D1</text>
+<text x="423.6" y="648.6" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Façade tiroir 680×102</text>
+<line x1="499.8" y1="597.8" x2="462.4" y2="673.6" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="430.4" y="665.1" width="32" height="17" rx="3" fill="#115E59"/>
+<text x="446.4" y="677.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">D6D</text>
+<text x="426.4" y="677.4" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Joues 385×105 (×2)</text>
+<line x1="592.6" y1="710.4" x2="524.8" y2="710.4" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="498.8" y="701.9" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="511.8" y="714.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A3</text>
+<text x="494.8" y="714.2" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Mont. interm. 735×450</text>
+<line x1="669.4" y1="392.0" x2="691.2" y2="392.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="383.5" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="704.2" y="395.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B3</text>
+<text x="721.2" y="395.8" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Mont. haut D 930×150</text>
+<line x1="643.2" y1="493.8" x2="691.2" y2="493.8" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="485.3" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="704.2" y="497.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B7</text>
+<text x="721.2" y="497.6" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Tabl. mil. 225×150</text>
+<line x1="643.2" y1="557.8" x2="691.2" y2="557.8" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="549.3" width="26" height="17" rx="3" fill="#5C4033"/>
+<text x="704.2" y="561.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">B8</text>
+<text x="721.2" y="561.6" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Tabl. basse 225×150</text>
+<line x1="643.2" y1="657.0" x2="691.2" y2="657.0" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="648.5" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="704.2" y="660.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A7</text>
+<text x="721.2" y="660.8" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Dessus UC 240×450</text>
+<line x1="669.4" y1="724.8" x2="691.2" y2="724.8" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="716.3" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="704.2" y="728.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A6</text>
+<text x="721.2" y="728.6" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Côté bas D 440×450</text>
+<line x1="643.2" y1="794.6" x2="691.2" y2="779.2" stroke="#1E293B" stroke-width="0.85" marker-start="url(#f2_dot)"/>
+<rect x="691.2" y="770.7" width="26" height="17" rx="3" fill="#8C6239"/>
+<text x="704.2" y="783.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.2" font-weight="700" fill="#FFFFFF">A8</text>
+<text x="721.2" y="783.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#1E293B">Fond UC 225×450</text>
+<circle cx="194.4" cy="562.6" r="15" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,2"/>
+<rect x="206.4" y="532.1" width="40" height="12.5" rx="2" fill="#FFFFFF" opacity="0.92"/>
+<text x="226.4" y="541.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">DÉT. A</text>
+<circle cx="592.6" cy="557.8" r="15" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,2"/>
+<rect x="538.6" y="526.3" width="40" height="12.5" rx="2" fill="#FFFFFF" opacity="0.92"/>
+<text x="558.6" y="535.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">DÉT. B</text>
+<circle cx="432.0" cy="356.8" r="15" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,2"/>
+<rect x="412.0" y="324.3" width="40" height="12.5" rx="2" fill="#FFFFFF" opacity="0.92"/>
+<text x="432.0" y="333.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">DÉT. C</text>
+<circle cx="287.4" cy="581.8" r="15" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4,2"/>
+<rect x="231.4" y="548.3" width="40" height="12.5" rx="2" fill="#FFFFFF" opacity="0.92"/>
+<text x="251.4" y="557.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">DÉT. E</text>
+
+    <rect x="48" y="860" width="790" height="170" rx="5" fill="#F0FDFA" stroke="#115E59" stroke-width="1.1"/>
+    <text x="62" y="882" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" fill="#115E59">SOUS-ENSEMBLE D — RÉCAPITULATIF DU TIROIR SUR COULISSES (15 mm / 18 mm)</text>
+    <text x="62" y="904" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D1  Façade applique : 680 × 102 × 15 mm (affleure A1, jeu haut 3 mm ; 4× vis Ø4×25 de réglage)</text>
+    <text x="62" y="922" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D2  Contre-façade   : 594 ×  80 × 15 mm (alt. 18mm : 582×80) · rainure fond 4×8 mm à 8 mm du bas</text>
+    <text x="62" y="940" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D3G/D3D Côtés box   : 350 ×  80 × 15 mm (×2) · Larg. ext. caisson = 624 mm (alt. 18mm : 618 mm)</text>
+    <text x="62" y="958" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D4  Dos de tiroir   : 594 ×  80 × 15 mm (alt. 18mm : 582×80) · jeu arrière 35 mm devant bandeau A4</text>
+    <text x="62" y="976" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D5  Fond de tiroir  : 608 × 334 ×  4 mm HDF/CP (alt. 18mm : 596×328) · Haut. utile int. = 68 mm</text>
+    <text x="62" y="994" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#1E293B">D6G/D6D Joues susp. : 385 × 105 × 15 mm (×2 ; 18mm : 379×105) · fixées sous A1 + vissées par A4</text>
+    <text x="62" y="1015" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#B91C1C">Coulisses : 1 paire × 350 mm à billes sortie totale, H 45 mm, ép. 12,7 mm (prévoir 13,0 mm/côté)</text>
+
+</g>
+<rect x="865" y="100" width="775" height="195" rx="5" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="865" y="100" width="775" height="36" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="877" y="115" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÉTAIL A — PERÇAGES DÉCALÉS SUR PLATEAU (A1) &amp; DESSUS UC (A7)</text>
+<text x="877" y="129" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#475569">Coupe latérale sur 450 mm | Évite toute traversée en panneau 15 mm (J1/J12, J2/J14, J8/J13)</text>
+<rect x="939.0" y="222.0" width="630.0" height="21.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="939.0" y="178.0" width="210.0" height="44" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="939.0" y="243.0" width="630.0" height="40" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="975.4" y="194.0" width="11.2" height="42.0" rx="2" fill="#0F766E" stroke="#064E3B" stroke-width="0.9"/>
+<text x="981.0" y="190.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F766E">P=30</text>
+<rect x="1101.4" y="194.0" width="11.2" height="42.0" rx="2" fill="#0F766E" stroke="#064E3B" stroke-width="0.9"/>
+<text x="1107.0" y="190.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F766E">P=120</text>
+<rect x="1024.4" y="229.0" width="11.2" height="42.0" rx="2" fill="#0F4C81" stroke="#0B3558" stroke-width="0.9"/>
+<text x="1030.0" y="277.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F4C81">P=65</text>
+<rect x="1248.4" y="229.0" width="11.2" height="42.0" rx="2" fill="#0F4C81" stroke="#0B3558" stroke-width="0.9"/>
+<text x="1254.0" y="277.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F4C81">P=225</text>
+<rect x="1479.4" y="229.0" width="11.2" height="42.0" rx="2" fill="#0F4C81" stroke="#0B3558" stroke-width="0.9"/>
+<text x="1485.0" y="277.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.8" font-weight="700" fill="#0F4C81">P=390</text>
+<text x="931.0" y="236.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#1E293B">ARRIÈRE</text>
+<text x="1577.0" y="236.0" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#1E293B">AVANT</text>
+<text x="1258.2" y="206.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#1E293B">Tourillons Ø8×30 : 10 mm en face / 20 mm en chant (≥35 mm d&apos;écart)</text>
+<rect x="865" y="312" width="380" height="240" rx="5" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="865" y="312" width="380" height="36" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="877" y="327" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÉTAIL B — JONCTION 3 VOIES (A1 / B4 / B8)</text>
+<text x="877" y="341" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#475569">Face droite du montant B4 | Décalage J14 / J22</text>
+<rect x="919.0" y="497.0" width="271.2" height="23.2" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="937.0" y="380.8" width="232.5" height="116.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="937.0" y="473.8" width="232.5" height="23.2" fill="#DFC7A7" stroke="#5C4033" stroke-width="1.1" opacity="0.85"/>
+<rect x="977.3" y="466.0" width="12.4" height="46.5" rx="2" fill="#0F766E" opacity="0.75" stroke="#064E3B" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="983.5" y="455.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0F766E">J14 P=30</text>
+<rect x="1116.8" y="466.0" width="12.4" height="46.5" rx="2" fill="#0F766E" opacity="0.75" stroke="#064E3B" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="1123.0" y="455.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0F766E">J14 P=120</text>
+<circle cx="1022.2" cy="485.4" r="6.2" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.1"/>
+<text x="1022.2" y="428.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#B91C1C">J22 P=55</text>
+<line x1="1022.2" y1="433.4" x2="1022.2" y2="476.9" stroke="#B91C1C" stroke-width="0.8"/>
+<circle cx="1084.2" cy="485.4" r="6.2" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.1"/>
+<text x="1084.2" y="428.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" font-weight="700" fill="#B91C1C">J22 P=95</text>
+<line x1="1084.2" y1="433.4" x2="1084.2" y2="476.9" stroke="#B91C1C" stroke-width="0.8"/>
+<text x="1055" y="540" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#1E293B">Écart mini J14 ↔ J22 = 25 mm (aucune collision)</text>
+<rect x="1260" y="312" width="380" height="240" rx="5" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="1260" y="312" width="380" height="36" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="1272" y="327" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÉTAIL C — FEUILLURE FOND (J26) &amp; ANTI-BASCULE</text>
+<text x="1272" y="341" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#475569">B1/B5/B6a/B6b/B9 (4 mm) + 3× Équerres murales</text>
+<polygon points="1332,380 1527.0,380 1527.0,425.0 1344.0,425.0 1344.0,401.0 1332,401.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="1344.0" y="425.0" width="183.0" height="60.0" fill="#EDE6D6" stroke="#5C4033" stroke-width="1" stroke-dasharray="4,2"/>
+<rect x="1332.0" y="402.5" width="12.0" height="105.0" fill="#D6C5B3" stroke="#B91C1C" stroke-width="1.3"/>
+<polygon points="1332,509.0 1344.0,509.0 1344.0,485.0 1527.0,485.0 1527.0,530.0 1332,530.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<path d="M 1332 360 L 1332 380 L 1368 380" fill="none" stroke="#334155" stroke-width="3.8"/>
+<text x="1374" y="373" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#B91C1C">3× Équerres (X=180, 750, 1320)</text>
+<text x="1437.0" y="410.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#5C4033">B1 (15 mm)</text>
+<text x="1437.0" y="515.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#5C4033">B5 (15 mm)</text>
+<text x="1440.0" y="459.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#475569">B6a/B6b recoupées à 146 mm</text>
+<text x="1325.0" y="459.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#B91C1C">B9 (4 mm)</text>
+<text x="1450" y="540" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#1E293B">Coller + clouer B9 sur B1, B5, B6a, B6b (poutre rigide)</text>
+<rect x="865" y="568" width="775" height="368" rx="5" fill="#FAFAFA" stroke="#94A3B8" stroke-width="1.1"/>
+<rect x="865" y="568" width="775" height="36" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="877" y="583" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1E293B">DÉTAIL E — TIROIR SUSPENDU &amp; COULISSES MÉTALLIQUES À BILLES 350 mm</text>
+<text x="877" y="597" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#475569">Coupe frontale : jeu 13 mm &amp; fond rainuré (Gauche) | Coupe latérale : liaison A1/A4 (Droite)</text>
+<rect x="899.0" y="658.0" width="321.8" height="24.8" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="915.0" y="682.8" width="24.8" height="173.2" fill="#E2ECE9" stroke="#115E59" stroke-width="1.3"/>
+<rect x="920.8" y="666.2" width="13.2" height="49.5" rx="2" fill="#0F766E" stroke="#064E3B" stroke-width="0.9"/>
+<rect x="939.8" y="736.4" width="21.0" height="74.2" fill="#94A3B8" stroke="#1E293B" stroke-width="1.2"/>
+<line x1="950.1" y1="740.5" x2="950.1" y2="806.5" stroke="#1E293B" stroke-width="1" stroke-dasharray="3,2"/>
+<line x1="920.0" y1="773.5" x2="941.4" y2="773.5" stroke="#B91C1C" stroke-width="1.8"/>
+<line x1="959.5" y1="773.5" x2="981.0" y2="773.5" stroke="#B91C1C" stroke-width="1.8"/>
+<rect x="961.2" y="707.5" width="24.8" height="132.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="986.0" y="707.5" width="201.3" height="132.0" fill="#FAF4EA" stroke="#8C6239" stroke-width="1" stroke-dasharray="4,2"/>
+<rect x="972.8" y="819.7" width="214.5" height="6.6" fill="#D6C5B3" stroke="#B91C1C" stroke-width="1.2"/>
+<rect x="915.0" y="687.7" width="272.2" height="168.3" fill="none" stroke="#115E59" stroke-width="1.3" stroke-dasharray="6,3"/>
+<text x="1071.8" y="675.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#8C6239">Plateau A1 (15 mm)</text>
+<text x="927.4" y="875.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#115E59">D6G</text>
+<text x="973.6" y="875.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" fill="#8C6239">D3G</text>
+<text x="1086.6" y="750.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#1E293B">Haut. utile int. = 68 mm</text>
+<text x="1086.6" y="775.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.5" fill="#0F4C81">Coulisse 12,7 (jeu 13 mm)</text>
+<text x="1086.6" y="798.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.3" fill="#B91C1C">Vis Ø4×12 mm maximum !</text>
+<text x="1086.6" y="846.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.3" font-weight="600" fill="#B91C1C">D5 (4mm) en rainure 4×8 à 8mm</text>
+<text x="1086.6" y="892.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#115E59">Pointillés : D1 en applique (jeu haut 3 mm)</text>
+<text x="1050" y="923" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1E293B">COUPE FRONTALE (COULISSE GAUCHE)</text>
+<line x1="1247" y1="614" x2="1247" y2="923" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="1283.0" y="664.0" width="324.0" height="10.8" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="1308.2" y="674.8" width="10.8" height="108.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="1319.0" y="674.8" width="277.2" height="75.6" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="1344.2" y="685.6" width="252.0" height="57.6" fill="#FFFBF5" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="1585.4" y="685.6" width="10.8" height="57.6" fill="#DFC7A7" stroke="#8C6239" stroke-width="1"/>
+<rect x="1344.2" y="685.6" width="10.8" height="57.6" fill="#DFC7A7" stroke="#8C6239" stroke-width="1"/>
+<rect x="1344.2" y="698.2" width="252.0" height="32.4" fill="#94A3B8" opacity="0.65" stroke="#1E293B" stroke-width="1"/>
+<rect x="1596.2" y="677.0" width="10.8" height="73.4" fill="#EAD4B4" stroke="#115E59" stroke-width="1.3"/>
+<rect x="1607.0" y="710.1" width="10" height="8" rx="1.5" fill="#1E293B"/>
+<rect x="1352.1" y="667.6" width="5.8" height="20.2" rx="1.5" fill="#0F766E"/>
+<rect x="1452.9" y="667.6" width="5.8" height="20.2" rx="1.5" fill="#0F766E"/>
+<rect x="1557.3" y="667.6" width="5.8" height="20.2" rx="1.5" fill="#0F766E"/>
+<line x1="1303.2" y1="692.8" x2="1337.0" y2="692.8" stroke="#B91C1C" stroke-width="1.8"/>
+<line x1="1303.2" y1="732.4" x2="1337.0" y2="732.4" stroke="#B91C1C" stroke-width="1.8"/>
+<line x1="1581.1" y1="698.6" x2="1602.7" y2="698.6" stroke="#0F4C81" stroke-width="1.6"/>
+<line x1="1581.1" y1="727.4" x2="1602.7" y2="727.4" stroke="#0F4C81" stroke-width="1.6"/>
+<text x="1445.0" y="654.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="600" fill="#0F766E">J27 : 3× tourillons Ø8×30 (P=100, 240, 385)</text>
+<text x="1470.2" y="717.3" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#0F172A">Coulisse à billes 350 mm</text>
+<text x="1293.1" y="797.2" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="600" fill="#B91C1C">A4 + vis arr. J28</text>
+<text x="1470.2" y="768.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#475569">Jeu 35 mm (P=50..85) devant A4 + renfort acier opt.</text>
+<text x="1470.2" y="785.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" fill="#115E59">Hauteur libre genoux sous D6/D1 = 630 mm</text>
+<text x="1443" y="923" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.8" font-weight="700" fill="#1E293B">COUPE LATÉRALE (P=0 ARRIÈRE → P=450 AVANT)</text>
+
+  <g id="f2_title-block" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1090" y="976" width="570" height="84" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.2"/>
+    <line x1="1090" y1="1006" x2="1660" y2="1006" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1510" y1="976" x2="1510" y2="1060" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1090" y1="1034" x2="1510" y2="1034" stroke="#1E293B" stroke-width="0.6"/>
+    <text x="1102" y="996" font-size="12.2" font-weight="700" fill="#1E293B">BUREAU PC 1500 mm — SURMEUBLE 3 CASES &amp; TIROIR MÉTAL</text>
+    <text x="1102" y="1025" font-size="11.5" font-weight="600" fill="#0F4C81">NOMENCLATURE, ASSEMBLAGES &amp; DÉTAILS TIROIR</text>
+    <text x="1102" y="1050" font-size="9.3" fill="#475569">26 pièces · 35 liaisons + feuillure | Tiroir coulisses 350 mm</text>
+    <text x="1585" y="996" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">PLANCHE 2 / 3</text>
+    <text x="1585" y="1025" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">DÉTAILS ~1:2–1:4</text>
+    <text x="1585" y="1049" text-anchor="middle" font-size="9.3" fill="#475569">RÉV. 2.0 · UNITÉS : mm</text>
+  </g>
+
+</svg></div>
+
+<!-- PAGE 4 : PLANCHE 3 -->
+<div class="page sheet-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1340" class="blueprint-svg">
+  <title>Planche 3 - Plan de découpe optimisé sur 2 panneaux 2440 x 1220 mm</title>
+  <defs>
+    <marker id="f3_arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1 L 1 5 L 9 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f3_arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="f3_arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="f3_dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="2.5" fill="#1E293B"/>
+    </marker>
+    <pattern id="f3_hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="f3_woodgrain-h" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 3 Q10 1.5 20 3 T40 3 M0 9 Q12 10.5 24 9 T40 9" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+    <pattern id="f3_woodgrain-v" width="12" height="40" patternUnits="userSpaceOnUse">
+      <path d="M3 0 Q1.5 10 3 20 T3 40 M9 0 Q10.5 12 9 24 T9 40" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1680" height="1340" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1652" height="1312" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <rect x="20" y="20" width="1640" height="1300" fill="none" stroke="#1E293B" stroke-width="0.6"/>
+
+<text x="45" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#1E293B">PLAN DE DÉCOUPE OPTIMISÉ — PANNEAUX 2440 × 1220 mm (FIL RESPECTÉ)</text>
+<text x="45" y="69" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.2" fill="#475569">Trait de scie 3,2 mm inclus | Panneau 1 : 84,2 % utile (15 pièces) | Panneau 2 : 9 pièces + chute intacte 2440×722 mm | Format EU 2800×2070 : 1 seul panneau !</text>
+<line x1="500.0" y1="96.0" x2="1106.4" y2="96.0" stroke="#8C6239" stroke-width="1.5" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+<rect x="648.2" y="86.0" width="310" height="17" fill="#FFFFFF"/>
+<text x="803.2" y="99.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="700" fill="#8C6239">SENS DU FIL DU BOIS (SUR 2440 mm)</text>
+<rect x="120.0" y="138.0" width="1366.4" height="683.2" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+<rect x="120.0" y="138.0" width="1366.4" height="683.2" fill="url(#f3_hatch)" opacity="0.65"/>
+<rect x="120.0" y="138.0" width="705.6" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="120.0" y="138.0" width="705.6" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="387.7" x2="823.3" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="122.3" y1="140.3" x2="122.3" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="823.3" y1="140.3" x2="823.3" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<text x="472.8" y="250.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A1</text>
+<text x="472.8" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Plateau bureau</text>
+<text x="472.8" y="285.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">1260 × 450</text>
+<text x="472.8" y="300.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#475569">(18mm : 1257×450)</text>
+<rect x="827.4" y="138.0" width="411.6" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="827.4" y="138.0" width="411.6" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="829.7" y1="387.7" x2="1236.7" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1033.2" y="250.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A2</text>
+<text x="1033.2" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Montant bas G</text>
+<text x="1033.2" y="285.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">735 × 450</text>
+<text x="1033.2" y="300.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#475569">(18mm : 732×450)</text>
+<rect x="1240.8" y="138.0" width="134.4" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="1240.8" y="138.0" width="134.4" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="1243.1" y1="387.7" x2="1372.9" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="1372.9" y1="140.3" x2="1372.9" y2="387.7" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1308.0" y="250.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A7</text>
+<text x="1308.0" y="268.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Dessus UC</text>
+<text x="1308.0" y="285.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">240 × 450</text>
+<text x="1308.0" y="300.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#475569">(18mm : 243×450)</text>
+<rect x="120.0" y="391.8" width="411.6" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="120.0" y="391.8" width="411.6" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="641.5" x2="529.3" y2="641.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="325.8" y="503.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A3</text>
+<text x="325.8" y="521.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Mont. interm.</text>
+<text x="325.8" y="538.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">735 × 450</text>
+<text x="325.8" y="553.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#475569">(18mm : 732×450)</text>
+<rect x="533.4" y="391.8" width="246.4" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="533.4" y="391.8" width="246.4" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="535.7" y1="641.5" x2="777.5" y2="641.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="656.6" y="503.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A6</text>
+<text x="656.6" y="521.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Côté bas D</text>
+<text x="656.6" y="538.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">440 × 450</text>
+<text x="656.6" y="553.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#475569">(18mm : 443×450)</text>
+<rect x="781.6" y="391.8" width="126.0" height="252.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="781.6" y="391.8" width="126.0" height="252.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="783.9" y1="641.5" x2="905.3" y2="641.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="844.6" y="503.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">A8</text>
+<text x="844.6" y="521.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="600" fill="#8C6239">Fond UC</text>
+<text x="844.6" y="538.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.2" fill="#0F4C81">225 × 450</text>
+<rect x="909.4" y="391.8" width="520.8" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="909.4" y="391.8" width="520.8" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="911.7" y1="473.5" x2="1427.9" y2="473.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1169.8" y="423.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B3 — Montant haut D</text>
+<text x="1169.8" y="440.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">930 × 150</text>
+<text x="1169.8" y="454.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 921×150)</text>
+<rect x="909.4" y="477.6" width="224.0" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="909.4" y="477.6" width="224.0" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="911.7" y1="559.3" x2="1131.1" y2="559.3" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1021.4" y="509.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B4 — Mont. int.</text>
+<text x="1021.4" y="526.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">400 × 150</text>
+<text x="1021.4" y="540.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 394×150)</text>
+<rect x="1135.2" y="477.6" width="126.0" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="1135.2" y="477.6" width="126.0" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="1137.5" y1="559.3" x2="1258.9" y2="559.3" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1198.2" y="509.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B7 — Tabl. mil.</text>
+<text x="1198.2" y="526.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">225 × 150</text>
+<rect x="1263.0" y="477.6" width="126.0" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="1263.0" y="477.6" width="126.0" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="1265.3" y1="559.3" x2="1386.7" y2="559.3" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1326.0" y="509.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B8 — Tabl. bas.</text>
+<text x="1326.0" y="526.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">225 × 150</text>
+<rect x="120.0" y="645.6" width="840.0" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="120.0" y="645.6" width="840.0" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="727.3" x2="957.7" y2="727.3" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="122.3" y1="647.9" x2="122.3" y2="727.3" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="957.7" y1="647.9" x2="957.7" y2="727.3" stroke="#0284C7" stroke-width="2.8"/>
+<text x="540.0" y="677.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B1 — Dessus surmeuble</text>
+<text x="540.0" y="694.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">1500 × 150</text>
+<rect x="961.8" y="645.6" width="355.6" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="961.8" y="645.6" width="355.6" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="964.1" y1="727.3" x2="1315.1" y2="727.3" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1139.6" y="677.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B2 — Montant haut G</text>
+<text x="1139.6" y="694.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">635 × 150</text>
+<text x="1139.6" y="708.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 632×150)</text>
+<rect x="1319.2" y="645.6" width="123.2" height="81.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="1319.2" y="645.6" width="123.2" height="81.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="1321.5" y1="725.0" x2="1440.1" y2="725.0" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1380.8" y="676.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B6a — Sép. G</text>
+<text x="1380.8" y="693.5" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">220 × 146</text>
+<rect x="120.0" y="731.4" width="823.2" height="84.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="120.0" y="731.4" width="823.2" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="813.1" x2="940.9" y2="813.1" stroke="#0284C7" stroke-width="2.8"/>
+<text x="531.6" y="763.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B5 — Tablette sup.</text>
+<text x="531.6" y="780.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">1470 × 150</text>
+<text x="531.6" y="794.4" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 1464×150)</text>
+<rect x="945.0" y="731.4" width="123.2" height="81.8" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="945.0" y="731.4" width="123.2" height="81.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="947.3" y1="810.8" x2="1065.9" y2="810.8" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1006.6" y="762.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">B6b — Sép. D</text>
+<text x="1006.6" y="779.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">220 × 146</text>
+<line x1="110.0" y1="390.9" x2="1496.4" y2="390.9" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="7,3"/>
+<text x="1501.4" y="394.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 1</text>
+<line x1="110.0" y1="644.7" x2="1496.4" y2="644.7" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="7,3"/>
+<text x="1501.4" y="648.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 2</text>
+<line x1="110.0" y1="730.5" x2="1496.4" y2="730.5" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="7,3"/>
+<text x="1501.4" y="734.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 3</text>
+<line x1="110.0" y1="816.3" x2="1496.4" y2="816.3" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="7,3"/>
+<text x="1501.4" y="820.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 4</text>
+<line x1="117.0" y1="138.0" x2="90.0" y2="138.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="390.0" x2="90.0" y2="390.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="138.0" x2="95.0" y2="390.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 264.0)">
+  <rect x="77.7" y="255.8" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="264.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">450</text>
+  </g>
+<line x1="117.0" y1="391.8" x2="90.0" y2="391.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="643.8" x2="90.0" y2="643.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="391.8" x2="95.0" y2="643.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 517.8)">
+  <rect x="77.7" y="509.6" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="517.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">450</text>
+  </g>
+<line x1="117.0" y1="645.6" x2="90.0" y2="645.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="729.6" x2="90.0" y2="729.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="645.6" x2="95.0" y2="729.6" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 687.6)">
+  <rect x="77.7" y="679.4" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="687.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="117.0" y1="731.4" x2="90.0" y2="731.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="815.4" x2="90.0" y2="815.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="731.4" x2="95.0" y2="815.4" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 773.4)">
+  <rect x="77.7" y="765.2" width="24.6" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="773.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="117.0" y1="138.0" x2="57.0" y2="138.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="821.2" x2="57.0" y2="821.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="62.0" y1="138.0" x2="62.0" y2="821.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 57.0 479.6)">
+  <rect x="-4.9" y="471.4" width="123.8" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="57.0" y="479.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">PANNEAU 1 : 1220 mm</text>
+  </g>
+<line x1="120.0" y1="135.0" x2="120.0" y2="119.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1486.4" y1="135.0" x2="1486.4" y2="119.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="120.0" y1="124.0" x2="1486.4" y2="124.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <rect x="623.5" y="110.8" width="359.4" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="803.2" y="119.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">PANNEAU 1 — 2440 × 1220 mm (15 pièces · Rendement 84,2 %)</text>
+<text x="1276.4" y="773.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">CHUTE (~740 × 150 mm)</text>
+<rect x="120.0" y="860.0" width="1366.4" height="341.6" fill="#F1F5F9" stroke="#1E293B" stroke-width="1.8"/>
+<rect x="120.0" y="860.0" width="1366.4" height="341.6" fill="url(#f3_hatch)" opacity="0.65"/>
+<rect x="120.0" y="860.0" width="688.8" height="84.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="120.0" y="860.0" width="688.8" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="941.7" x2="806.5" y2="941.7" stroke="#0284C7" stroke-width="2.8"/>
+<text x="464.4" y="892.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">A4 — Bandeau arr.</text>
+<text x="464.4" y="909.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">1230 × 150</text>
+<text x="464.4" y="923.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 1221×150)</text>
+<rect x="120.0" y="945.8" width="688.8" height="84.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="120.0" y="945.8" width="688.8" height="84.0" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="948.1" x2="806.5" y2="948.1" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="122.3" y1="1027.5" x2="806.5" y2="1027.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="464.4" y="977.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1E293B">A5 — Traverse basse</text>
+<text x="464.4" y="994.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.6" fill="#0F4C81">1230 × 150</text>
+<text x="464.4" y="1008.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.3" fill="#475569">(18mm : 1221×150)</text>
+<rect x="120.0" y="1031.6" width="380.8" height="57.1" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="120.0" y="1031.6" width="380.8" height="57.1" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="1033.9" x2="498.5" y2="1033.9" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="122.3" y1="1086.4" x2="498.5" y2="1086.4" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="122.3" y1="1033.9" x2="122.3" y2="1086.4" stroke="#0284C7" stroke-width="2.8"/>
+<line x1="498.5" y1="1033.9" x2="498.5" y2="1086.4" stroke="#0284C7" stroke-width="2.8"/>
+<text x="310.4" y="1055.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D1 (Façade tiroir)</text>
+<text x="310.4" y="1071.1" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">680×102</text>
+<rect x="502.6" y="1031.6" width="215.6" height="58.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="502.6" y="1031.6" width="215.6" height="58.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="504.9" y1="1088.1" x2="715.9" y2="1088.1" stroke="#0284C7" stroke-width="2.8"/>
+<text x="610.4" y="1056.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D6G (Joue G)</text>
+<text x="610.4" y="1072.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">385×105 (18mm:379×105)</text>
+<rect x="720.0" y="1031.6" width="215.6" height="58.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="720.0" y="1031.6" width="215.6" height="58.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="722.3" y1="1088.1" x2="933.3" y2="1088.1" stroke="#0284C7" stroke-width="2.8"/>
+<text x="827.8" y="1056.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D6D (Joue D)</text>
+<text x="827.8" y="1072.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">385×105 (18mm:379×105)</text>
+<rect x="120.0" y="1092.2" width="332.6" height="44.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="120.0" y="1092.2" width="332.6" height="44.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="122.3" y1="1094.5" x2="450.3" y2="1094.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="286.3" y="1109.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D2 (Contre-façade)</text>
+<text x="286.3" y="1125.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">594×80 (18mm:582×80)</text>
+<rect x="454.4" y="1092.2" width="332.6" height="44.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="454.4" y="1092.2" width="332.6" height="44.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="456.7" y1="1094.5" x2="784.8" y2="1094.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="620.8" y="1109.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D4 (Dos tiroir)</text>
+<text x="620.8" y="1125.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">594×80 (18mm:582×80)</text>
+<rect x="788.9" y="1092.2" width="196.0" height="44.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="788.9" y="1092.2" width="196.0" height="44.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="791.2" y1="1094.5" x2="982.6" y2="1094.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="886.9" y="1109.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D3G (Côté G)</text>
+<text x="886.9" y="1125.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">350×80</text>
+<rect x="986.7" y="1092.2" width="196.0" height="44.8" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<rect x="986.7" y="1092.2" width="196.0" height="44.8" fill="url(#f3_woodgrain-h)" opacity="0.6"/>
+<line x1="989.0" y1="1094.5" x2="1180.4" y2="1094.5" stroke="#0284C7" stroke-width="2.8"/>
+<text x="1084.7" y="1109.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D3D (Côté D)</text>
+<text x="1084.7" y="1125.6" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="8.6" fill="#0F4C81">350×80</text>
+<line x1="110.0" y1="944.9" x2="1496.4" y2="944.9" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="7,3"/>
+<text x="1501.4" y="948.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 5</text>
+<line x1="110.0" y1="1030.7" x2="1496.4" y2="1030.7" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="7,3"/>
+<text x="1501.4" y="1034.7" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 6</text>
+<line x1="110.0" y1="1091.3" x2="1496.4" y2="1091.3" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="7,3"/>
+<text x="1501.4" y="1095.3" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 7</text>
+<line x1="110.0" y1="1137.9" x2="1496.4" y2="1137.9" stroke="#B91C1C" stroke-width="1.1" stroke-dasharray="7,3"/>
+<text x="1501.4" y="1141.9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="700" fill="#B91C1C">DÉL. 8</text>
+<line x1="117.0" y1="860.0" x2="90.0" y2="860.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="944.0" x2="90.0" y2="944.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="860.0" x2="95.0" y2="944.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 902.0)">
+  <rect x="77.7" y="894.5" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="902.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="117.0" y1="945.8" x2="90.0" y2="945.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="1029.8" x2="90.0" y2="1029.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="945.8" x2="95.0" y2="1029.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 987.8)">
+  <rect x="77.7" y="980.3" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="987.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="117.0" y1="1031.6" x2="90.0" y2="1031.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="1090.4" x2="90.0" y2="1090.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="1031.6" x2="95.0" y2="1090.4" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 1061.0)">
+  <rect x="77.7" y="1053.5" width="24.6" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="1061.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">105</text>
+  </g>
+<line x1="117.0" y1="1092.2" x2="90.0" y2="1092.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="1137.0" x2="90.0" y2="1137.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="95.0" y1="1092.2" x2="95.0" y2="1137.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 90.0 1114.6)">
+  <rect x="80.8" y="1107.1" width="18.4" height="11.5" fill="#FFFFFF" opacity="0.9"/>
+  <text x="90.0" y="1114.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#0F4C81">80</text>
+  </g>
+<line x1="117.0" y1="860.0" x2="57.0" y2="860.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="117.0" y1="1201.6" x2="57.0" y2="1201.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="62.0" y1="860.0" x2="62.0" y2="1201.6" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <g transform="rotate(-90 57.0 1030.8)">
+  <rect x="-57.6" y="1022.6" width="229.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="57.0" y="1030.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">PANNEAU 2 : 610 mm (Demi-panneau OK)</text>
+  </g>
+<line x1="120.0" y1="857.0" x2="120.0" y2="843.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1486.4" y1="857.0" x2="1486.4" y2="843.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="120.0" y1="848.0" x2="1486.4" y2="848.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#f3_arrow-start)" marker-end="url(#f3_arrow-end)"/>
+  <rect x="533.6" y="834.8" width="539.2" height="12.2" fill="#FFFFFF" opacity="0.9"/>
+  <text x="803.2" y="843.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0F4C81">PANNEAU 2 (ou demi-panneau 2440×610 mm) — 9 pièces : Bandeaux arrière + Tiroir complet</text>
+<text x="1147.6" y="905.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">CHUTE DISPONIBLE (~1200 × 150 mm)</text>
+<text x="1147.6" y="991.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">CHUTE DISPONIBLE (~1200 × 150 mm)</text>
+<text x="803.2" y="1173.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#0F766E">RESTE INTACT SOUS DÉL. 8 : 2440 × 722 mm (sur panneau entier 1220 mm) — ou acheter 1 demi-panneau 2440×610 mm !</text>
+<rect x="120" y="1218" width="560" height="92" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="132" y="1236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">PANNEAU MINCE 4 mm HDF / CP (2 PIÈCES : FOND B9 + FOND TIROIR D5)</text>
+<rect x="132" y="1245" width="305" height="46" fill="#D6C5B3" stroke="#B91C1C" stroke-width="1.2"/>
+<text x="284" y="1266" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">B9 Fond haut : 1485 × 235 × 4 mm</text>
+<text x="284" y="1281" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#475569">(alt. 18 mm : 1479 × 235 × 4 mm)</text>
+<rect x="450" y="1245" width="218" height="46" fill="#E2ECE9" stroke="#115E59" stroke-width="1.2"/>
+<text x="559" y="1266" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.8" font-weight="700" fill="#1E293B">D5 Fond tiroir : 608 × 334 × 4 mm</text>
+<text x="559" y="1281" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#475569">(alt. 18 mm : 596 × 328 × 4 mm)</text>
+<text x="132" y="1304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#475569">Les deux pièces tiennent dans un demi-panneau 2440×610 mm de HDF stratifié Chêne Sonoma ou CP 4 mm.</text>
+<rect x="696" y="1218" width="378" height="92" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+<text x="708" y="1236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1E293B">LÉGENDE DES CHANTS &amp; TRAITS DE SCIE</text>
+<line x1="708" y1="1253" x2="738" y2="1253" stroke="#0284C7" stroke-width="3"/>
+<text x="746" y="1257" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#1E293B">Chants visibles : 19,02 m net (rouleau 25 m)</text>
+<line x1="708" y1="1271" x2="738" y2="1271" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="6,3"/>
+<text x="746" y="1275" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.3" fill="#1E293B">Délignage pleine longueur (trait de scie 3,2 mm)</text>
+<text x="708" y="1292" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#475569">• Recouper B6a/B6b à 146 mm ; recouper D1 à 102 mm (bande 105).</text>
+<text x="708" y="1305" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#475569">• Plaquage intégral (tous chants) : 32,72 m net → prévoir 40 m.</text>
+
+  <g id="f3_title-block" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1090" y="1236" width="570" height="84" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.2"/>
+    <line x1="1090" y1="1266" x2="1660" y2="1266" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1510" y1="1236" x2="1510" y2="1320" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1090" y1="1294" x2="1510" y2="1294" stroke="#1E293B" stroke-width="0.6"/>
+    <text x="1102" y="1256" font-size="12.2" font-weight="700" fill="#1E293B">BUREAU PC 1500 mm — SURMEUBLE 3 CASES &amp; TIROIR MÉTAL</text>
+    <text x="1102" y="1285" font-size="11.5" font-weight="600" fill="#0F4C81">PLAN DE DÉCOUPE SUR 2 PANNEAUX</text>
+    <text x="1102" y="1310" font-size="9.3" fill="#475569">24 pièces : 3,18 m² net (1,5× 2440×1220 ou 1× EU 2800×2070)</text>
+    <text x="1585" y="1256" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">PLANCHE 3 / 3</text>
+    <text x="1585" y="1285" text-anchor="middle" font-size="10.2" font-weight="600" fill="#475569">ÉCHELLE ~1:2</text>
+    <text x="1585" y="1309" text-anchor="middle" font-size="9.3" fill="#475569">RÉV. 2.0 · UNITÉS : mm</text>
+  </g>
+
+</svg></div>
+
+<!-- PAGE 5 : QUINCAILLERIE, PERÇAGES & CONTRÔLE QUALITÉ -->
+<div class="page">
+  <h2>2. Quincaillerie, Tableau de Perçage &amp; Contrôle Qualité (Rév. 2.0)</h2>
+  <div class="two-col">
+    <div>
+      <h3>Liste de Quincaillerie &amp; Consommables</h3>
+      <table>
+        <thead><tr><th>Article</th><th>Spécification exacte</th><th class="num">À commander</th></tr></thead>
+        <tbody>
+          <tr style="background:#f0fdfa;"><td><strong>Coulisses métalliques</strong></td><td><strong>Paire 350 mm à billes sortie totale, H 45 × ép. 12,7 mm (30–45 kg)</strong></td><td class="num"><strong>1 paire</strong></td></tr>
+          <tr style="background:#f0fdfa;"><td><strong>Vis de coulisses</strong></td><td>Ø4 × 12 mm tête plate/bombée (<strong>12 mm max</strong> en 15 mm !)</td><td class="num">16 pcs</td></tr>
+          <tr style="background:#f0fdfa;"><td><strong>Vis façade &amp; joues</strong></td><td>4× Ø4×25 rondelle (D2→D1) + 4× Ø4×40 fraisée (A4→D6)</td><td class="num">8 pcs</td></tr>
+          <tr style="background:#f0fdfa;"><td><strong>Poignée de tiroir</strong></td><td>Poignée barre entraxe 128 mm + vis M4×35 (ou chanfrein 45°)</td><td class="num">1 pc</td></tr>
+          <tr><td><strong>Tourillons (Méthode A)</strong></td><td>Hêtre cannelé Ø8 × 30 mm (81 exacts + réserve)</td><td class="num">100 pcs</td></tr>
+          <tr><td><strong>Colle à bois (Méthode A)</strong></td><td>Vinylique PVA D3 / spéciale mélaminé (~300 ml)</td><td class="num">500 ml</td></tr>
+          <tr><td><em>Alt. Démontable (B)</em></td><td><em>Excentriques Ø15×12 Minifix + goujons M6 + 55 tourillons</em></td><td class="num"><em>48 jeux</em></td></tr>
+          <tr><td><strong>Pointes / Vis de fond</strong></td><td>Pointes Ø1,2×16 mm (ou vis Ø3×16) pour B9</td><td class="num">50 pcs</td></tr>
+          <tr><td><strong>Équerres murales (Oblig.)</strong></td><td>Acier 40×40×20 mm + chevilles (X=180, 750, 1320)</td><td class="num">3 kits</td></tr>
+          <tr><td><strong>Patins de sol</strong></td><td>Feutre / PTFE Ø18–20 mm (2 sous A2, A3, A6)</td><td class="num">6 pcs</td></tr>
+          <tr><td><strong>Chants plaqués</strong></td><td>Chêne Sonoma 19–22 mm (19,02 ml vis. / 32,72 ml total)</td><td class="num">25 m / 40 m</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <strong>Points de Vigilance Atelier (Panneau 15 mm) :</strong><br>
+        • <strong>Perçages décalés :</strong> Sous <code>A1</code> &amp; <code>A7</code> à <code>P=65, 225, 390</code> ; dessus surmeuble à <code>P=30, 120</code>. Sur <code>B4</code>, tablette <code>B8</code> (<code>J22</code>) à <code>P=55, 95</code> évite <code>J14</code> (écart 25 mm).<br>
+        • <strong>Parallélisme des coulisses :</strong> Serrer une cale rigide de <strong>650,0 mm</strong> (644,0 mm en 18 mm) entre <code>D6G</code> &amp; <code>D6D</code> pendant le collage ! Fixer les coulisses fixes à <code>50 mm</code> du bas et en retrait de <code>2 mm</code> du bord avant.<br>
+        • <strong>Poutre haute rigide :</strong> Coller <code>B6a/B6b</code> sous pression et coller + clouer <code>B9</code> sur tout le pourtour ET dans <code>B6a/B6b</code>.
+      </div>
+    </div>
+
+    <div>
+      <h3>Repérage Condensé des Perçages (Spéc. 15 mm)</h3>
+      <table style="font-size:11.2px;">
+        <thead><tr><th style="text-align:center;">Liaison</th><th>Pièces assemblées</th><th style="text-align:center;">Qté</th><th>Axes (mm : X gauche, P arrière, Z sol)</th></tr></thead>
+        <tbody>
+          <tr><td class="code">J1, J2</td><td>A2/A3 → dessous A1</td><td style="text-align:center;">3/pce</td><td>X=7,5 / 1252,5 · <strong>P=65, 225, 390</strong></td></tr>
+          <tr><td class="code">J3, J4</td><td>A4 → A2/A3</td><td style="text-align:center;">2/côté</td><td>P=42,5 · Z=620, 700</td></tr>
+          <tr><td class="code">J5</td><td>Haut A4 → dessous A1</td><td style="text-align:center;"><strong>5</strong></td><td>P=42,5 · X=150, 410, 630, 850, 1110</td></tr>
+          <tr><td class="code">J6, J7</td><td>A5 → A2/A3</td><td style="text-align:center;">2/côté</td><td>P=42,5 · Z=95, 175</td></tr>
+          <tr><td class="code">J8–J11</td><td>A6/A7/A8 Niche UC</td><td style="text-align:center;">3/pce</td><td>P=65, 225, 390 (J8 décalé / J13)</td></tr>
+          <tr><td class="code">J12–14</td><td>B2/B3/B4 → A1/A7</td><td style="text-align:center;">2/pce</td><td>X=7,5 / 1492,5 / 1252,5 · <strong>P=30, 120</strong></td></tr>
+          <tr><td class="code">J15–19</td><td>Surmeuble haut &amp; B5</td><td style="text-align:center;">2/pce</td><td>P=35, 115 (hors feuillure)</td></tr>
+          <tr><td class="code">J20–21</td><td>B6a/B6b → B5 &amp; B1</td><td style="text-align:center;">2/bout</td><td><strong>X=502,5 &amp; 997,5</strong> · P=35, 115</td></tr>
+          <tr><td class="code" style="color:var(--red);">J22</td><td>B8 → face droite B4</td><td style="text-align:center;">2</td><td>Z=757,5 · <strong>P=55, 95 (Décalé !)</strong></td></tr>
+          <tr><td class="code">J23–25</td><td>B8→B3, B7→B4/B3</td><td style="text-align:center;">2/bout</td><td>Z=757,5 / 957,5 · P=35, 115</td></tr>
+          <tr><td class="code" style="color:var(--teal);">J27G/D</td><td>D6G/D → dessous A1</td><td style="text-align:center;">3/joue</td><td>X=297,5 / 962,5 · P=100, 240, 385</td></tr>
+          <tr><td class="code" style="color:var(--teal);">J28G/D</td><td>D6G/D → arrière A4</td><td style="text-align:center;">2 vis</td><td>Ø4×40 par l&apos;arrière de A4 (Z=655, 710)</td></tr>
+          <tr><td class="code" style="color:var(--teal);">J29–33</td><td>Caisson + rainure D5</td><td style="text-align:center;">8+rain.</td><td>Caisson 624×350×80 ; rainure 4×8 à 8 mm</td></tr>
+          <tr><td class="code" style="color:var(--teal);">J34–35</td><td>Coulisses &amp; Façade D1</td><td style="text-align:center;">16+4</td><td>Axe Z=680 (retrait 2 mm) ; jeu haut D1 3 mm</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Contrôle Qualité (CQ) Fin d&apos;Atelier</h3>
+      <ul class="checklist" style="font-size:11.5px;">
+        <li><input type="checkbox"> <span>26 pièces à ±0,5 mm ; <code>B6a/B6b</code> = 146 mm ; <code>D1</code> = 102 mm ; feuillures <code>B2/B3</code> arrêtées à Z=1157.</span></li>
+        <li><input type="checkbox"> <span>Joues parallèles (650 / 644 mm ±0,5 mm) ; coulissement fluide sur 350 mm sans point dur.</span></li>
+        <li><input type="checkbox"> <span>Façade <code>D1</code> affleurante à <code>A1</code>, jeu haut régulier de 3,0 mm ; zéro traversée de vis/tourillons.</span></li>
+        <li><input type="checkbox"> <span>Fond <code>B9</code> collé + fixé sur pourtour &amp; <code>B6a/B6b</code> ; 6 patins posés ; 3 équerres murales fournies.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+function setMode(mm) {
+  document.body.classList.toggle('mode-18', mm === 18);
+  document.getElementById('btn15').classList.toggle('active', mm === 15);
+  document.getElementById('btn18').classList.toggle('active', mm === 18);
+}
+</script>
+</body>
+</html>
