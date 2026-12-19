@@ -1,0 +1,5 @@
+# Ignore original reference photos, local archives, and macOS metadata
+*.webp
+*.zip
+.DS_Store
+._*

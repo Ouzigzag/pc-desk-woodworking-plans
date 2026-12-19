@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080">
+  <title>Sheet 1 - Orthographic Elevations &amp; Plan View</title>
+  <defs>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 9 1 L 1 5 L 9 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0F4C81"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5">
+      <circle cx="4" cy="4" r="2.5" fill="#1E293B"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD5E1" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="woodgrain-h" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 3 Q10 1.5 20 3 T40 3 M0 9 Q12 10.5 24 9 T40 9" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+    <pattern id="woodgrain-v" width="12" height="40" patternUnits="userSpaceOnUse">
+      <path d="M3 0 Q1.5 10 3 20 T3 40 M9 0 Q10.5 12 9 24 T9 40" fill="none" stroke="#C8A97E" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1600" height="1080" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="1572" height="1052" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <rect x="20" y="20" width="1560" height="1040" fill="none" stroke="#1E293B" stroke-width="0.6"/>
+
+<text x="45" y="50" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#1E293B">ORTHOGRAPHIC SHOP DRAWINGS — FRONT, SIDE &amp; TOP PLAN VIEWS</text>
+<text x="45" y="69" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#475569">Overall Envelope: 1000 mm (W) × 450 mm (D) × 1400 mm (H) | Primary Board Thickness: 15 mm MFC / Oak Plywood | Rear Back Panel: 4 mm HDF in 4×8 mm Rabbet</text>
+<g id="front-elevation">
+<line x1="127.5" y1="725.0" x2="567.5" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="146.2" y="150.2" width="402.5" height="91.3" fill="#D6C5B3" stroke="none"/>
+<rect x="146.2" y="150.2" width="402.5" height="91.3" fill="url(#woodgrain-h)" opacity="0.6"/>
+<rect x="146.2" y="420.0" width="302.9" height="62.2" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="146.2" y="420.0" width="302.9" height="62.2" fill="url(#woodgrain-h)"/>
+<rect x="146.2" y="637.9" width="302.9" height="62.2" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.1"/>
+<rect x="146.2" y="637.9" width="302.9" height="62.2" fill="url(#woodgrain-h)"/>
+<rect x="140.0" y="413.8" width="315.4" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="140.0" y="420.0" width="6.2" height="305.0" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="449.2" y="420.0" width="6.2" height="305.0" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="548.8" y="542.4" width="6.2" height="182.6" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="455.4" y="536.2" width="99.6" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="455.4" y="714.6" width="93.4" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="140.0" y="144.0" width="415.0" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="140.0" y="150.2" width="6.2" height="263.5" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="548.8" y="150.2" width="6.2" height="385.9" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="449.2" y="247.8" width="6.2" height="166.0" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="146.2" y="241.5" width="402.5" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="344.4" y="150.2" width="6.2" height="91.3" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="455.4" y="324.5" width="93.4" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="455.4" y="407.5" width="93.4" height="6.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.2"/>
+<rect x="142.9" y="146.9" width="409.2" height="97.9" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,3"/>
+<text x="297.7" y="330.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">MONITOR BAY</text>
+<text x="297.7" y="345.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#0F4C81">730 W × 400 H</text>
+<text x="297.7" y="552.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">KNEEHOLE</text>
+<text x="297.7" y="567.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#0F4C81">730 W × 735 H (585 under A4)</text>
+<text x="502.1" y="627.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">CPU CUBBY</text>
+<text x="502.1" y="640.8" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 415</text>
+<text x="245.4" y="198.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1E293B">477.5 × 220</text>
+<text x="449.6" y="198.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#1E293B">477.5 × 220</text>
+<text x="502.1" y="475.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 295</text>
+<text x="502.1" y="369.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 185</text>
+<text x="502.1" y="286.3" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9.5" fill="#0F4C81">225 × 185</text>
+<line x1="140.0" y1="141.0" x2="140.0" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="555.0" y1="141.0" x2="555.0" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="140.0" y1="120.0" x2="555.0" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="276.5" y="105.0" width="142.0" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="347.5" y="114.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">1000 (Overall Width)</text>
+<line x1="146.2" y1="728.0" x2="146.2" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="449.2" y1="728.0" x2="449.2" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="146.2" y1="755.0" x2="449.2" y2="755.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="284.5" y="740.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="297.7" y="749.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">730</text>
+<line x1="455.4" y1="728.0" x2="455.4" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="548.8" y1="728.0" x2="548.8" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="455.4" y1="755.0" x2="548.8" y2="755.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="488.9" y="740.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="502.1" y="749.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">225</text>
+<line x1="140.0" y1="728.0" x2="140.0" y2="786.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="455.4" y1="728.0" x2="455.4" y2="786.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="140.0" y1="781.0" x2="455.4" y2="781.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="230.1" y="766.0" width="135.2" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="297.7" y="775.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">760 (Desktop Width)</text>
+<line x1="455.4" y1="728.0" x2="455.4" y2="786.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="555.0" y1="728.0" x2="555.0" y2="786.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="455.4" y1="781.0" x2="555.0" y2="781.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="492.0" y="766.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="505.2" y="775.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">240</text>
+<line x1="137.0" y1="144.0" x2="69.0" y2="144.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="725.0" x2="69.0" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="74.0" y1="144.0" x2="74.0" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 68.0 434.5)">
+  <rect x="-6.4" y="425.5" width="148.8" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="68.0" y="434.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">1400 (Overall Height)</text>
+  </g>
+<line x1="137.0" y1="413.8" x2="103.0" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="725.0" x2="103.0" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="108.0" y1="413.8" x2="108.0" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 102.0 569.4)">
+  <rect x="65.0" y="560.4" width="74.0" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="102.0" y="569.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">750 (Desk)</text>
+  </g>
+<line x1="137.0" y1="144.0" x2="103.0" y2="144.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="413.8" x2="103.0" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="108.0" y1="144.0" x2="108.0" y2="413.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 102.0 278.9)">
+  <rect x="61.6" y="269.9" width="80.8" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="102.0" y="278.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">650 (Hutch)</text>
+  </g>
+<line x1="558.0" y1="150.2" x2="586.0" y2="150.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="241.5" x2="586.0" y2="241.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="581.0" y1="150.2" x2="581.0" y2="241.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 595.0 195.9)">
+  <rect x="581.8" y="186.9" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="595.0" y="195.9" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">220</text>
+  </g>
+<line x1="558.0" y1="247.8" x2="586.0" y2="247.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="324.5" x2="586.0" y2="324.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="581.0" y1="247.8" x2="581.0" y2="324.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 595.0 286.1)">
+  <rect x="581.8" y="277.1" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="595.0" y="286.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">185</text>
+  </g>
+<line x1="558.0" y1="330.8" x2="586.0" y2="330.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="407.5" x2="586.0" y2="407.5" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="581.0" y1="330.8" x2="581.0" y2="407.5" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 595.0 369.1)">
+  <rect x="581.8" y="360.1" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="595.0" y="369.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">185</text>
+  </g>
+<line x1="558.0" y1="413.8" x2="586.0" y2="413.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="536.2" x2="586.0" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="581.0" y1="413.8" x2="581.0" y2="536.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 595.0 475.0)">
+  <rect x="581.8" y="466.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="595.0" y="475.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">295</text>
+  </g>
+<line x1="558.0" y1="542.4" x2="586.0" y2="542.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="714.6" x2="586.0" y2="714.6" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="581.0" y1="542.4" x2="581.0" y2="714.6" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 595.0 628.5)">
+  <rect x="581.8" y="619.5" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="595.0" y="628.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">415</text>
+  </g>
+<line x1="558.0" y1="536.2" x2="624.0" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="558.0" y1="725.0" x2="624.0" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="619.0" y1="536.2" x2="619.0" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 633.0 630.6)">
+  <rect x="585.8" y="621.6" width="94.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="633.0" y="630.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">455 (CPU Top)</text>
+  </g>
+<line x1="205.2" y1="637.9" x2="219.7" y2="637.9" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="205.2" y1="700.1" x2="219.7" y2="700.1" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="214.7" y1="637.9" x2="214.7" y2="700.1" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 208.7 669.0)">
+  <rect x="195.5" y="661.0" width="26.4" height="12.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="208.7" y="669.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="205.2" y1="700.1" x2="219.7" y2="700.1" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="205.2" y1="725.0" x2="219.7" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="214.7" y1="700.1" x2="214.7" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <text x="208.7" y="716.5" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#0F4C81">60</text>
+<text x="502.1" y="710.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.5" font-weight="600" fill="#B91C1C">10 mm reveal ↓</text>
+<text x="347.5" y="809.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">FRONT ELEVATION</text>
+</g>
+<g id="left-side-elevation">
+<line x1="749.6" y1="725.0" x2="957.1" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="760.0" y="420.0" width="186.8" height="305.0" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="760.0" y="420.0" width="186.8" height="305.0" fill="url(#woodgrain-v)"/>
+<rect x="760.0" y="413.8" width="186.8" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="760.0" y="150.2" width="62.2" height="263.5" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="760.0" y="150.2" width="62.2" height="263.5" fill="url(#woodgrain-v)"/>
+<rect x="760.0" y="144.0" width="62.2" height="6.2" fill="#DFC7A7" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="774.5" y="420.0" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="774.5" y="637.9" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="760.0" y="241.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="760.0" y="146.9" width="1.7" height="97.9" fill="#B91C1C" opacity="0.5"/>
+<text x="785.7" y="451.1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#64748B">A4 (35 mm setback)</text>
+<text x="785.7" y="669.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#64748B">A5 (35 mm setback)</text>
+<line x1="752.5" y1="195.9" x2="760.4" y2="195.9" stroke="#B91C1C" stroke-width="1" marker-end="url(#arrow-red)"/>
+<text x="750.0" y="191.7" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#B91C1C">B9 (4 mm HDF</text>
+<text x="750.0" y="205.0" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#B91C1C">in rear rabbet)</text>
+<text x="884.5" y="399.2" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#0F4C81">300 usable front depth</text>
+<line x1="760.0" y1="141.0" x2="760.0" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="822.2" y1="141.0" x2="822.2" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.0" y1="120.0" x2="822.2" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="777.9" y="105.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="791.1" y="114.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">150</text>
+<line x1="822.2" y1="410.8" x2="822.2" y2="380.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="946.8" y1="410.8" x2="946.8" y2="380.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="822.2" y1="385.8" x2="946.8" y2="385.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="871.3" y="370.8" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="884.5" y="379.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">300</text>
+<line x1="760.0" y1="728.0" x2="760.0" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="946.8" y1="728.0" x2="946.8" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="760.0" y1="755.0" x2="946.8" y2="755.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="785.8" y="740.0" width="135.2" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="853.4" y="749.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">450 (Overall Depth)</text>
+<text x="760.0" y="779.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">REAR</text>
+<text x="946.8" y="779.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">FRONT</text>
+<text x="853.4" y="809.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">LEFT SIDE ELEVATION</text>
+</g>
+<g id="right-side-elevation">
+<line x1="1084.6" y1="725.0" x2="1292.1" y2="725.0" stroke="#1E293B" stroke-width="1.2" stroke-dasharray="6,3"/>
+<rect x="1095.0" y="420.0" width="186.8" height="116.2" fill="#FAF4EA" stroke="#8C6239" stroke-width="0.9" stroke-dasharray="4,2"/>
+<rect x="1095.0" y="413.8" width="186.8" height="6.2" fill="#FAF4EA" stroke="#8C6239" stroke-width="0.9"/>
+<rect x="1095.0" y="542.4" width="186.8" height="182.6" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="1095.0" y="542.4" width="186.8" height="182.6" fill="url(#woodgrain-v)"/>
+<rect x="1095.0" y="536.2" width="186.8" height="6.2" fill="#DFC7A7" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="1219.5" y="150.2" width="62.2" height="385.9" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="1219.5" y="150.2" width="62.2" height="385.9" fill="url(#woodgrain-v)"/>
+<rect x="1219.5" y="144.0" width="62.2" height="6.2" fill="#DFC7A7" stroke="#5C4033" stroke-width="1.3"/>
+<rect x="1095.0" y="714.6" width="186.8" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1219.5" y="407.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1219.5" y="324.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="1219.5" y="241.5" width="62.2" height="6.2" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4,3"/>
+<line x1="1219.5" y1="141.0" x2="1219.5" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1281.8" y1="141.0" x2="1281.8" y2="115.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1219.5" y1="120.0" x2="1281.8" y2="120.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="1237.4" y="105.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="1250.6" y="114.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">150</text>
+<line x1="1095.0" y1="728.0" x2="1095.0" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1281.8" y1="728.0" x2="1281.8" y2="760.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1095.0" y1="755.0" x2="1281.8" y2="755.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <rect x="1175.2" y="740.0" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="1188.4" y="749.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">450</text>
+<line x1="1284.8" y1="150.2" x2="1318.8" y2="150.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1284.8" y1="536.2" x2="1318.8" y2="536.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1313.8" y1="150.2" x2="1313.8" y2="536.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 1327.8 343.2)">
+  <rect x="1273.8" y="334.2" width="108.0" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="1327.8" y="343.2" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">930 (B3 Height)</text>
+  </g>
+<line x1="1284.8" y1="542.4" x2="1318.8" y2="542.4" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1284.8" y1="725.0" x2="1318.8" y2="725.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="1313.8" y1="542.4" x2="1313.8" y2="725.0" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 1327.8 633.7)">
+  <rect x="1297.5" y="624.7" width="60.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="1327.8" y="633.7" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">440 (A6)</text>
+  </g>
+<text x="1095.0" y="779.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">FRONT</text>
+<text x="1281.8" y="779.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#475569">REAR</text>
+<text x="1188.4" y="809.0" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">RIGHT SIDE ELEVATION</text>
+</g>
+<g id="top-plan-view">
+<rect x="140.0" y="835.0" width="315.4" height="186.8" fill="#F3E5D0" stroke="#8C6239" stroke-width="1.3"/>
+<rect x="140.0" y="835.0" width="315.4" height="186.8" fill="url(#woodgrain-h)"/>
+<rect x="455.4" y="835.0" width="99.6" height="186.8" fill="#FAF0E1" stroke="#8C6239" stroke-width="1.2"/>
+<rect x="140.0" y="835.0" width="415.0" height="62.2" fill="#E6DEC8" stroke="#5C4033" stroke-width="1.4"/>
+<rect x="140.0" y="835.0" width="415.0" height="62.2" fill="url(#woodgrain-h)"/>
+<rect x="140.0" y="835.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="449.2" y="835.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="548.8" y="835.0" width="6.2" height="186.8" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="344.4" y="835.0" width="6.2" height="62.2" fill="none" stroke="#64748B" stroke-width="0.8" stroke-dasharray="3,2"/>
+<rect x="146.2" y="849.5" width="302.9" height="6.2" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="4,2"/>
+<circle cx="422.2" cy="915.9" r="12.4" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="399.4" y="918.8" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#0F766E">Opt. Ø60 grommet →</text>
+<text x="291.5" y="961.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#1E293B">CLEAR DESK WORK ZONE: 760 × 300 mm</text>
+<text x="347.5" y="871.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#5C4033">UPPER HUTCH FOOTPRINT (1000 × 150 mm)</text>
+<text x="505.2" y="961.6" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#475569">CPU Top</text>
+<text x="505.2" y="974.0" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#0F4C81">240×300</text>
+<line x1="137.0" y1="835.0" x2="107.0" y2="835.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="897.2" x2="107.0" y2="897.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="112.0" y1="835.0" x2="112.0" y2="897.2" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 106.0 866.1)">
+  <rect x="92.8" y="857.1" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="106.0" y="866.1" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">150</text>
+  </g>
+<line x1="137.0" y1="897.2" x2="107.0" y2="897.2" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="1021.8" x2="107.0" y2="1021.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="112.0" y1="897.2" x2="112.0" y2="1021.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 106.0 959.5)">
+  <rect x="92.8" y="950.5" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="106.0" y="959.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">300</text>
+  </g>
+<line x1="137.0" y1="835.0" x2="73.0" y2="835.0" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="137.0" y1="1021.8" x2="73.0" y2="1021.8" stroke="#0F4C81" stroke-width="0.7" opacity="0.75"/>
+  <line x1="78.0" y1="835.0" x2="78.0" y2="1021.8" stroke="#0F4C81" stroke-width="1" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <g transform="rotate(-90 72.0 928.4)">
+  <rect x="58.8" y="919.4" width="26.4" height="13.0" fill="#FFFFFF" opacity="0.88"/>
+  <text x="72.0" y="928.4" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F4C81">450</text>
+  </g>
+<text x="347.5" y="1043.8" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1E293B">TOP PLAN VIEW (FOOTPRINT)</text>
+</g>
+
+  <g id="legend" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10.5">
+    <rect x="640" y="845" width="375" height="190" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="654" y="867" font-size="11.5" font-weight="700" fill="#1E293B">SPECIFICATION NOTES &amp; LEGEND</text>
+    <rect x="654" y="881" width="18" height="11" fill="#F3E5D0" stroke="#8C6239" stroke-width="1"/>
+    <text x="680" y="890" fill="#1E293B">Sub-Assembly A: Lower Desk &amp; CPU Cubby (A1–A8)</text>
+    <rect x="654" y="900" width="18" height="11" fill="#E6DEC8" stroke="#5C4033" stroke-width="1"/>
+    <text x="680" y="909" fill="#1E293B">Sub-Assembly B: Upper Hutch &amp; Shelves (B1–B8)</text>
+    <line x1="654" y1="925" x2="672" y2="925" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="680" y="929" fill="#1E293B">Hidden interior edges / recessed rear panels</text>
+    <text x="654" y="953" font-size="10" fill="#475569">• All structural panels: 15 mm thick (18 mm alt. in spec doc)</text>
+    <text x="654" y="970" font-size="10" fill="#475569">• Grain direction: Vertical on uprights; Horizontal on shelves/top</text>
+    <text x="654" y="987" font-size="10" fill="#475569">• Tolerance: ±0.5 mm on cut lengths; diagonals within ±1.0 mm</text>
+    <text x="654" y="1004" font-size="10" font-weight="600" fill="#B91C1C">• SAFETY: Must anchor hutch to wall via 2× L-brackets (anti-tip)</text>
+    <text x="654" y="1021" font-size="10" fill="#475569">• Floor glides: Add 3–5 mm felt/PTFE glides under A2, A3, A6</text>
+  </g>
+
+
+  <g id="title-block" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <rect x="1040" y="976" width="540" height="84" fill="#F8FAFC" stroke="#1E293B" stroke-width="1.2"/>
+    <line x1="1040" y1="1006" x2="1580" y2="1006" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1430" y1="976" x2="1430" y2="1060" stroke="#1E293B" stroke-width="0.8"/>
+    <line x1="1040" y1="1034" x2="1430" y2="1034" stroke="#1E293B" stroke-width="0.6"/>
+    <text x="1052" y="996" font-size="13" font-weight="700" fill="#1E293B">COMPACT PC DESK WITH HUTCH &amp; CPU CUBBY</text>
+    <text x="1052" y="1025" font-size="12" font-weight="600" fill="#0F4C81">ORTHOGRAPHIC ELEVATIONS &amp; PLAN VIEW</text>
+    <text x="1052" y="1050" font-size="9.5" fill="#475569">Reference: Sonoma Oak PC Desk 100×45×140 cm | Zero-Collision Verified</text>
+    <text x="1505" y="996" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">SHEET 1 OF 3</text>
+    <text x="1505" y="1025" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">SCALE ~1:10</text>
+    <text x="1505" y="1049" text-anchor="middle" font-size="9.5" fill="#475569">UNITS: mm (15 mm Spec)</text>
+  </g>
+
+</svg>
